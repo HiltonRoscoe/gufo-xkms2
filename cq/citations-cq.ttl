@@ -1,0 +1,97 @@
+@prefix xkms: <https://hiltonroscoe.com/ns/gufo/xkms#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xkms#citations-cq> a owl:Ontology ;
+    dc:title "XKMS 2.0 citation questions"@en ;
+    rdfs:comment "The cited edition and the modeled edition are different strings. These questions do not expect a count of 0."@en .
+
+xkms:cq-signature-editions-differ a cq:Question ;
+    cq:id "signature-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?cited ?modeled WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmldsig#> .
+            <https://hiltonroscoe.com/ns/gufo/xmldsig#> cit:modeledEdition ?modeled .
+            FILTER ( ?cited != ?modeled )
+        }
+        """ .
+
+xkms:cq-xml-editions-differ a cq:Question ;
+    cq:id "xml-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?cited ?modeled WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+            <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition ?modeled .
+            FILTER ( ?cited != ?modeled )
+        }
+        """ .
+
+xkms:cq-namespaces-editions-differ a cq:Question ;
+    cq:id "namespaces-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?cited ?modeled WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+            <https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition ?modeled .
+            FILTER ( ?cited != ?modeled )
+        }
+        """ .
+
+xkms:cq-structures-editions-differ a cq:Question ;
+    cq:id "structures-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?cited ?modeled WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+            <https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition ?modeled .
+            FILTER ( ?cited != ?modeled )
+        }
+        """ .
+
+xkms:cq-datatypes-editions-differ a cq:Question ;
+    cq:id "datatypes-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?cited ?modeled WHERE {
+            ?publication cit:citedEdition ?cited ;
+                cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+            <https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition ?modeled .
+            FILTER ( ?cited != ?modeled )
+        }
+        """ .
+
+xkms:cq-cited-signature-is-not-the-modeled-edition a cq:Question ;
+    cq:id "cited-signature-is-not-the-modeled-edition" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty .
+        <https://hiltonroscoe.com/ns/gufo/xmldsig#> cit:modeledEdition "XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002"^^xsd:string .
+        """ .

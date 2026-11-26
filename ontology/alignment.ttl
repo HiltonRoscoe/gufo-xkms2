@@ -1,0 +1,65 @@
+@prefix xkms: <https://hiltonroscoe.com/ns/gufo/xkms#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Same idea, cited edition is not the modeled edition.
+# This module imports the spine only. It does not import
+# https://hiltonroscoe.com/ns/gufo/xmldsig# ,
+# https://hiltonroscoe.com/ns/gufo/xml# , or
+# https://hiltonroscoe.com/ns/gufo/xmlns# .
+# markup:alignsWith is not redeclared. A triple here is not rdfs:subClassOf.
+# No signature class is redeclared.
+
+<https://hiltonroscoe.com/ns/gufo/xkms#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xkms#> ;
+    dc:title "XKMS 2.0 alignment"@en ;
+    rdfs:comment """
+        XKMS cites XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002.
+        gufo-xmldsig11 models XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013.
+        The editions differ, so the signature ontology is not imported and no signature class is a subclass.
+        Not an import.
+        XML 1.0 Second Edition, October 2000, is not the Fifth Edition of 26 November 2008.
+        Namespaces in XML, January 1999, is not the Third Edition of 8 December 2009.
+    """@en .
+
+xkms:MessageSigning markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmldsig#Signing> .
+
+[] a owl:Axiom ;
+    owl:annotatedSource xkms:MessageSigning ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xmldsig#Signing> ;
+    rdfs:comment "XKMS cites XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002. The modeled edition is XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013. The editions differ. Not a subclass. Not an import." .
+
+xkms:MessageSignatureElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureElement> .
+
+[] a owl:Axiom ;
+    owl:annotatedSource xkms:MessageSignatureElement ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureElement> ;
+    rdfs:comment "The element is the signature of 12 February 2002 placed on an XKMS message. The modeled signature element is the 11 April 2013 class. The editions differ. Not a subclass. Not an import. SignedInfo, Reference, and KeyInfo are not redeclared." .
+
+xkms:BoundKeyInformation markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmldsig#KeyInfoElement> .
+
+[] a owl:Axiom ;
+    owl:annotatedSource xkms:BoundKeyInformation ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xmldsig#KeyInfoElement> ;
+    rdfs:comment "Key information carried by a binding is the key-information element of the cited 12 February 2002 signature. The modeled class is the 11 April 2013 element. The editions differ. Not a subclass. Not an import." .
+
+xkms:XkmsElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element> .
+
+[] a owl:Axiom ;
+    owl:annotatedSource xkms:XkmsElement ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xml#Element> ;
+    rdfs:comment "Cited edition is Extensible Markup Language (XML) 1.0 (Second Edition), W3C Recommendation, October 2000. Modeled edition is XML 1.0 Fifth Edition, 26 November 2008. The strings differ. Not a subclass. Not an import." .
+
+xkms:XkmsNamespace markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmlns#XMLNamespace> .
+
+[] a owl:Axiom ;
+    owl:annotatedSource xkms:XkmsNamespace ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xmlns#XMLNamespace> ;
+    rdfs:comment "Cited edition is Namespaces in XML, W3C Recommendation, January 1999. Modeled edition is Namespaces in XML 1.0 Third Edition, 8 December 2009. The strings differ. Not a subclass. Not an import." .

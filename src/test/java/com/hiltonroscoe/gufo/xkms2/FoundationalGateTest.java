@@ -92,7 +92,7 @@ class FoundationalGateTest {
         var coverage = new CoverageSpec(
                 ROOT.resolve("ontology/clauses.ttl"),
                 ROOT.resolve("ontology/coverage.ttl"),
-                null, null, null,
+                null, null, "P1",
                 ROOT.resolve("ontology/provisions.tsv"));
         var gate = new Gate(NS, files, List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),

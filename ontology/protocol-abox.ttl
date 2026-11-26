@@ -1,0 +1,42 @@
+@prefix xkms: <https://hiltonroscoe.com/ns/gufo/xkms#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xkms#protocol-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xkms#protocol> ;
+    dc:title "XKMS 2.0 examples"@en ;
+    rdfs:comment "One recommendation, one service, one locate exchange, one key binding, and one message signing. The element spells the binding and is not the binding. The signature element is not the signing."@en .
+
+xkms:recommendation2005 a xkms:XkmsRecommendation ;
+    rdfs:label "XKMS 2.0, 28 June 2005"@en ;
+    markup:defines xkms:protocolLanguage .
+
+xkms:protocolLanguage a xkms:XkmsLanguage .
+
+xkms:protocolNamespace a xkms:XkmsNamespace ;
+    xkms:namespaceIri "http://www.w3.org/2002/03/xkms#"^^xsd:anyURI .
+
+xkms:sampleService a xkms:KeyInformationService ;
+    xkms:performs xkms:sampleLocate .
+
+xkms:sampleLocate a xkms:Locate .
+
+xkms:sampleClient a xkms:Client .
+
+xkms:sampleBinding a xkms:KeyBinding ;
+    gufo:mediates xkms:sampleService , xkms:sampleClient .
+
+xkms:sampleBindingElement a xkms:KeyBindingElement ;
+    xkms:spells xkms:sampleBinding .
+
+xkms:sampleNotBefore a xkms:NotBefore ;
+    xkms:hasNotBeforeValue "2005-06-28T00:00:00Z"^^xsd:dateTime ;
+    xkms:inheresIn xkms:sampleBinding .
+
+xkms:sampleSignatureElement a xkms:MessageSignatureElement .
+
+xkms:sampleSigning a xkms:MessageSigning .

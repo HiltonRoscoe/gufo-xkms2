@@ -1,0 +1,115 @@
+@prefix xkms: <https://hiltonroscoe.com/ns/gufo/xkms#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xkms#protocol-cq> a owl:Ontology ;
+    dc:title "XKMS 2.0 protocol questions"@en ;
+    rdfs:comment "A service performs an exchange. A binding mediates the service and the client. The element is not the binding. The signature element is not the signing. A negative is an inconsistency probe or an asserted disjointness."@en .
+
+xkms:cq-recommendation-defines-language a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xkms: <https://hiltonroscoe.com/ns/gufo/xkms#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xkms:recommendation2005 a xkms:XkmsRecommendation ; markup:defines xkms:protocolLanguage .
+              xkms:protocolLanguage a xkms:XkmsLanguage . }
+        """ .
+
+xkms:cq-namespace-iri a cq:Question ;
+    cq:id "namespace-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xkms: <https://hiltonroscoe.com/ns/gufo/xkms#>
+        SELECT ?iri WHERE {
+            xkms:protocolNamespace xkms:namespaceIri ?iri .
+            FILTER ( str(?iri) = "http://www.w3.org/2002/03/xkms#" )
+        }
+        """ .
+
+xkms:cq-service-performs-locate a cq:Question ;
+    cq:id "service-performs-locate" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xkms: <https://hiltonroscoe.com/ns/gufo/xkms#>
+        ASK { xkms:sampleService a xkms:KeyInformationService ; xkms:performs xkms:sampleLocate .
+              xkms:sampleLocate a xkms:Locate . }
+        """ .
+
+xkms:cq-binding-mediates-two a cq:Question ;
+    cq:id "binding-mediates-two" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX xkms: <https://hiltonroscoe.com/ns/gufo/xkms#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?party WHERE { xkms:sampleBinding gufo:mediates ?party }
+        """ .
+
+xkms:cq-element-type-specializes-base a cq:Question ;
+    cq:id "element-type-specializes-base" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xkms: <https://hiltonroscoe.com/ns/gufo/xkms#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { xkms:LocateRequestElement a xkms:XkmsElementType ; rdfs:subClassOf xkms:XkmsElement . }
+        """ .
+
+xkms:cq-signature-element-not-signing a cq:Question ;
+    cq:id "signature-element-not-signing" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xkms:MessageSignatureElement ;
+    cq:right xkms:MessageSigning .
+
+xkms:cq-binding-element-not-relator a cq:Question ;
+    cq:id "binding-element-not-relator" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xkms:KeyBindingElement ;
+    cq:right xkms:KeyBinding .
+
+xkms:cq-valid-not-invalid a cq:Question ;
+    cq:id "valid-not-invalid" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xkms:ValidBinding ;
+    cq:right xkms:InvalidBinding .
+
+xkms:cq-message-not-exchange a cq:Question ;
+    cq:id "message-not-exchange" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xkms:MessageElement ;
+    cq:right xkms:ServiceExchange .
+
+xkms:cq-element-is-not-the-signing a cq:Question ;
+    cq:id "element-is-not-the-signing" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xkms: <https://hiltonroscoe.com/ns/gufo/xkms#> .
+        xkms:forbiddenSignature a xkms:MessageSignatureElement , xkms:MessageSigning .
+        """ .
+
+xkms:cq-status-is-one-situation a cq:Question ;
+    cq:id "status-is-one-situation" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xkms: <https://hiltonroscoe.com/ns/gufo/xkms#> .
+        xkms:forbiddenStatus a xkms:ValidBinding , xkms:InvalidBinding .
+        """ .

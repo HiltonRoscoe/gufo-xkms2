@@ -5,7 +5,7 @@ A gUFO specification ontology. Namespace `https://hiltonroscoe.com/ns/gufo/xkms#
 The gate is `com.hiltonroscoe.gufo:gufo-harness`. This repository does not vendor gUFO or the gUFO shapes. `Bundled.gufoOntology()` and `Bundled.gufoShapes()` supply them. Manifest and registry terms are `https://hiltonroscoe.com/ns/gufo/coverage#`, prefix `cov`, from `com.hiltonroscoe.gufo:gufo-coverage`. Clause and coverage individuals stay in this namespace. The spine declares `cov:clauseNumber` and does not import the vocabulary. Glossary generation, content-model automata, and infoset lowering are not part of the harness. Add them here only when this specification needs them.
 
 
-Name the edition here, and every corrigendum, erratum, and recommendation that is in force. Put the pinned copy in `references/`. The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file there and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. Those two files are absent until the first edition is pinned. `gufo-harness-html` is already a test dependency. A PDF edition adds `com.hiltonroscoe.gufo:gufo-harness-pdf` and is not part of that comparison.
+The edition is XML Key Management Specification (XKMS 2.0), W3C Recommendation 28 June 2005. No corrigendum is in force. The pinned copy is `references/REC-xkms2-20050628.html`. The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file in `references/` and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`.
 
 
 ```powershell
@@ -20,19 +20,22 @@ When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling
 
 
 ```
-references/                    pinned edition (PDF files are gitignored)
-ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain class yet
-ontology/foundational-abox.ttl Phase 1 examples. Empty until the first class
-ontology/clauses.ttl           leaf manifest, empty until the clause map
-ontology/coverage.ttl          one Coverage- entry per leaf, none yet
-ontology/extracted-manifest.txt  re-extraction of references/, absent until an edition is pinned
-ontology/provisions.tsv        requirement rows from that extraction
-cq/                            competency-question catalogs the gate executes
-docs/clause-map.md             clause to phase map, written before any class
-tests are under src/test/java
-skills/ontology-inconsistency-triage/
-ci/gate.ps1
+references/REC-xkms2-20050628.html   W3C Recommendation 28 June 2005
+ontology/foundational.ttl            spine. Imports gUFO and markup. No domain class
+ontology/foundational-abox.ttl       spine examples, empty
+ontology/protocol.ttl                services, exchanges, bindings, elements
+ontology/protocol-abox.ttl           one service, one binding, one signing
+ontology/alignment.ttl               alignsWith for signature, XML, and namespaces
+ontology/citations.ttl               cited edition and modeled edition
+ontology/clauses.ttl                 one leaf per extracted section
+ontology/coverage.ttl                one Coverage- entry per leaf
+ontology/extracted-manifest.txt      re-extraction of the pinned edition
+ontology/provisions.tsv              requirement rows from that extraction
+cq/                                  competency-question catalogs the gate executes
+docs/clause-map.md                   clause to phase map, written before any class
 ```
+
+XML-Signature Syntax and Processing, 12 February 2002, is not the modeled edition of 11 April 2013. The spine does not import `https://hiltonroscoe.com/ns/gufo/xmldsig#`. No signature class is redeclared.
 
 Write the clause map before adding a class. Generation declares no domain class. Do not fill the empty spine with a `gufo:Kind` of `gufo:Object`. For each construct that also exists in another ontology, record import, subclass, alignment, citation, or a shared third ontology in the module comment before the axiom. Modules of this specification import one another. Do not add classes to another specification's namespace.
 

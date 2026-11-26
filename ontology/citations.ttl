@@ -1,0 +1,143 @@
+@prefix xkms: <https://hiltonroscoe.com/ns/gufo/xkms#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation record. The reasoned spine does not import this module.
+# This module imports the citation vocabulary and markup.
+# It does not import the spine, XML Signature, XML, Namespaces, XML Schema,
+# XML Encryption, SOAP, or exclusive canonicalization.
+# It declares no domain class and no signature class.
+
+<https://hiltonroscoe.com/ns/gufo/xkms#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XKMS 2.0 citation record"@en ;
+    rdfs:comment """
+        Bibliographic entries of XKMS 2.0, W3C Recommendation 28 June 2005.
+        The cited signature is XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002.
+        The modeled signature is XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013.
+        This owner axiom is false of an XKMS message signing:
+        xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
+        Canonical XML 1.0 is not in that range. Not a subclass. Not an import.
+    """@en .
+
+# The imported vocabulary declares these. They are repeated here so the
+# edition strings are data assertions in this document, not annotations.
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty .
+cit:modeledBy a owl:ObjectProperty .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty .
+
+xkms:citedXmlSignature a markup:ReferencedPublication ;
+    rdfs:label "XML Signature as cited by XKMS 2.0"@en ;
+    cit:citedEdition "XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmldsig#> ;
+    rdfs:comment "This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. The signature ontology states that Canonical XML 1.0 is not in that range. XKMS cites the 12 February 2002 signature, whose required canonicalization is Canonical XML 1.0. Not a subclass. Not an import. SignedInfo, Reference, DigestMethod, and KeyInfo are not redeclared." .
+
+<https://hiltonroscoe.com/ns/gufo/xmldsig#> cit:modeledEdition "XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013"^^xsd:string .
+
+xkms:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 as cited by XKMS 2.0"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Second Edition). W3C Recommendation. October 2000." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The modeled edition is the Fifth Edition of 26 November 2008. The strings differ. Not a subclass. Not an import." .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xkms:citedNamespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML as cited by XKMS 2.0"@en ;
+    cit:citedEdition "Namespaces in XML. W3C Recommendation. January 1999." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The modeled edition is the Third Edition of 8 December 2009. The strings differ. Not a subclass. Not an import." .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xkms:citedXmlSchemaStructures a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Structures as cited by XKMS 2.0"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, W3C Recommendation 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> ;
+    rdfs:comment "The modeled edition is XSD 1.1 Part 1 of 5 April 2012. The strings differ. Element declarations are types in the XKMS namespace. ValidationRun is not used and is not declared. Not an import." .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012" .
+
+xkms:citedXmlSchemaDatatypes a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Datatypes as cited by XKMS 2.0"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, W3C Recommendation 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "The modeled edition is XSD 1.1 Part 2 of 5 April 2012. The strings differ. No datatype class is redeclared. Not an import." .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" .
+
+xkms:citedXmlEncryption a markup:ReferencedPublication ;
+    rdfs:label "XML Encryption"@en ;
+    cit:citedEdition "XML Encryption Syntax and Processing, W3C Recommendation, 10 December 2002" ;
+    rdfs:comment "No ontology of that edition is confirmed here. No modeledBy. No encryption class. Not an import." .
+
+xkms:citedSoap a markup:ReferencedPublication ;
+    rdfs:label "SOAP 1.2 Part 1"@en ;
+    cit:citedEdition "SOAP Version 1.2 Part 1: Messaging Framework, W3C Recommendation 24 June 2003" ;
+    rdfs:comment "No ontology of that edition is confirmed here. No modeledBy. No SOAP class. Not an import." .
+
+xkms:citedExclusiveCanonicalization a markup:ReferencedPublication ;
+    rdfs:label "Exclusive XML Canonicalization"@en ;
+    cit:citedEdition "Exclusive XML Canonicalization, identified by the namespace http://www.w3.org/2001/10/xml-exc-c14n#. XKMS gives no dated bibliographic entry." ;
+    rdfs:comment "The dated exclusive-canonicalization recommendation is not this bibliographic entry. No modeledBy. The event is not redeclared. Support is xkms:ExclusiveCanonicalizationSupport in the protocol module. Not an import." .
+
+xkms:citedRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119: Key words for use in RFCs to Indicate Requirement Levels, March 1997" .
+
+xkms:citedPkcs1 a markup:ReferencedPublication ;
+    rdfs:label "PKCS #1"@en ;
+    cit:citedEdition "PKCS #1: RSA Encryption Version 2.0, also IETF RFC 2437, October 1998" ;
+    rdfs:comment "The RSA algorithm is not implemented. xkms:RsaKeyPairElement carries parameters only." .
+
+xkms:citedRfc2459 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2459"@en ;
+    cit:citedEdition "Internet X.509 Public Key Infrastructure Certificate and CRL Profile, IETF RFC 2459, January 1999" .
+
+xkms:citedX509 a markup:ReferencedPublication ;
+    rdfs:label "X.509 (1997)"@en ;
+    cit:citedEdition "ITU-T Recommendation X.509 (1997 E), June 1997" .
+
+xkms:citedRfc2104 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2104"@en ;
+    cit:citedEdition "HMAC: Keyed Hashing for Message Authentication, IETF RFC 2104, February 1997" ;
+    rdfs:comment "The sample computations are a byte procedure. HMAC is not an OWL implementation." .
+
+xkms:citedTls a markup:ReferencedPublication ;
+    rdfs:label "TLS 1.0"@en ;
+    cit:citedEdition "The TLS Protocol Version 1.0, IETF RFC 2246, January 1999" .
+
+xkms:citedRfc2373 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2373"@en ;
+    cit:citedEdition "IP Version 6 Addressing Architecture, IETF RFC 2373, July 1998" .
+
+xkms:citedRfc2782 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2782"@en ;
+    cit:citedEdition "A DNS RR for specifying the location of services (DNS SRV), IETF RFC 2782, February 2000" ;
+    rdfs:comment "The priority and weight algorithm is not an OWL restriction. No DNS class is declared." .
+
+xkms:citedRfc4013 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4013"@en ;
+    cit:citedEdition "SASLprep: Stringprep profile for user names and passwords, IETF RFC 4013, February 2005" .
+
+xkms:citedWsdl a markup:ReferencedPublication ;
+    rdfs:label "WSDL 2.0"@en ;
+    cit:citedEdition "Web Services Description Language (WSDL) Version 2.0 Part 1: Core Language, W3C Working Draft, 3 August 2004" ;
+    rdfs:comment "A working draft. No WSDL class is declared. Not an import." .
+
+xkms:citedXades a markup:ReferencedPublication ;
+    rdfs:label "XAdES"@en ;
+    cit:citedEdition "XML Advanced Electronic Signatures, W3C Note 20 February 2003" ;
+    rdfs:comment "A note. No XAdES class is declared. Not an import." .
+
+xkms:citedP3p a markup:ReferencedPublication ;
+    rdfs:label "P3P 1.0"@en ;
+    cit:citedEdition "The Platform for Privacy Preferences 1.0 (P3P1.0) Specification, W3C Recommendation 16 April 2002" .
+
+xkms:citedCsp a markup:ReferencedPublication ;
+    rdfs:label "Communicating Sequential Processes"@en ;
+    cit:citedEdition "C. A. R. Hoare, Communicating Sequential Processes, Prentice Hall, 1985" .

@@ -1,0 +1,706 @@
+@prefix xkms: <https://hiltonroscoe.com/ns/gufo/xkms#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows, before any axiom. Copied from the spine and docs/clause-map.md.
+# XML-Signature Syntax and Processing, 12 February 2002, is not
+# XML Signature Syntax and Processing Version 1.1, 11 April 2013.
+# This module does not owl:imports https://hiltonroscoe.com/ns/gufo/xmldsig#.
+# This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
+# Canonical XML 1.0 is not in that range. No signature class is redeclared or subclassed.
+# XML 1.0 Second Edition, October 2000, and Namespaces in XML, January 1999, are not imported.
+# A classifying class is xkms:XkmsElementType, a gufo:Type. It uses gufo:categorizes.
+# Its instances subclass xkms:XkmsElement. There is no local classifies property.
+
+<https://hiltonroscoe.com/ns/gufo/xkms#protocol> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xkms#> ;
+    dc:title "XKMS 2.0 protocol"@en ;
+    rdfs:comment """
+        Domain module for XKMS 2.0, 28 June 2005.
+        The service is an object. An exchange is an event. A message element is not that event.
+        A key binding is a relator. The element that spells it is not the relator.
+        A message signing is an event. It is not the signature element.
+        This owner axiom is false of that signing:
+        xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
+        No signature class is declared under a signature name, and none is subclassed.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication and language
+# ---------------------------------------------------------------------------
+
+xkms:XkmsRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XKMS recommendation"@en ;
+    skos:definition "The W3C Recommendation that states XKMS 2.0. The tracked edition is 28 June 2005."@en ;
+    rdfs:comment "Object, then SubKind, under markup:Recommendation."@en ;
+    cov:clauseNumber "W3C-doctype" .
+
+xkms:XkmsLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XKMS language"@en ;
+    skos:definition "The rule-set of XKMS messages, services, and bindings stated by the 28 June 2005 recommendation. The recommendation is an object. This language is the abstract individual those rules define."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "1-introduction" .
+
+xkms:XkmsNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XKMS namespace"@en ;
+    skos:definition "The XML namespace in which this recommendation's element names are defined."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of a namespace from the January 1999 Namespaces recommendation."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_20a" .
+
+xkms:namespaceIri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xkms:XkmsNamespace ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "namespace IRI"@en ;
+    skos:definition "The IRI literal that identifies an XKMS namespace."@en .
+
+xkms:PayloadSecurity a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "payload security"@en ;
+    skos:definition "End-to-end protection of an XKMS message by a signature on the message, independent of the transport."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The signing is xkms:MessageSigning. The practice is not that event."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_14" .
+
+xkms:ExclusiveCanonicalizationSupport a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "exclusive canonicalization support"@en ;
+    skos:definition "The requirement that an implementation which signs XKMS messages supports exclusive canonicalization. The algorithm itself is a citation and is not computed here."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The canonicalization event is not redeclared."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_87" .
+
+# ---------------------------------------------------------------------------
+# Applications, services, and the client role
+# ---------------------------------------------------------------------------
+
+xkms:XkmsApplication a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "XKMS application"@en ;
+    skos:definition "An application that can send or answer XKMS messages."@en ;
+    rdfs:comment "Object, then Kind."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_14" .
+
+xkms:XkmsService a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "XKMS service"@en ;
+    skos:definition "A deployed service that answers XKMS requests. It is not the exchange in which it answers."@en ;
+    rdfs:comment "Object, then Kind. A separate kind from the application, because a service system is what performs the operations."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_14" .
+
+xkms:KeyInformationService a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xkms:XkmsService ;
+    rdfs:label "key information service"@en ;
+    skos:definition "A service that locates key information and validates key bindings."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_135" .
+
+xkms:KeyRegistrationService a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xkms:XkmsService ;
+    rdfs:label "key registration service"@en ;
+    skos:definition "A service that registers, reissues, revokes, and recovers keys."@en ;
+    rdfs:comment "Object, then SubKind."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_227" .
+
+xkms:Client a owl:Class , gufo:Role ;
+    rdfs:subClassOf xkms:XkmsApplication ;
+    rdfs:label "client"@en ;
+    skos:definition "An application in its role of making a request of a service. The same application need not be a client for every request."@en ;
+    rdfs:comment "Object, then Role, under xkms:XkmsApplication."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_14" .
+
+xkms:ConformingService a owl:Class , gufo:Role ;
+    rdfs:subClassOf xkms:XkmsService ;
+    rdfs:label "conforming service"@en ;
+    skos:definition "A service while it meets the XKMS conformance obligations for the operations it implements."@en ;
+    rdfs:comment "Object, then Role."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_343" .
+
+# ---------------------------------------------------------------------------
+# Events
+# ---------------------------------------------------------------------------
+
+xkms:ServiceExchange a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "service exchange"@en ;
+    skos:definition "An event in which a service answers one XKMS request."@en ;
+    rdfs:comment "Event, then EventType. The message element is not this event."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_36" .
+
+xkms:TwoPhaseExchange a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xkms:ServiceExchange ;
+    rdfs:label "two-phase exchange"@en ;
+    skos:definition "An event in which a service first asks the requestor to repeat the request and then answers the repeated request."@en ;
+    rdfs:comment "Event, then EventType. Nonce construction is a byte procedure and is not this class."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_36" .
+
+xkms:Locate a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xkms:ServiceExchange ;
+    owl:disjointWith xkms:Validate , xkms:Register , xkms:Reissue , xkms:Revoke , xkms:Recover ;
+    rdfs:label "locate"@en ;
+    skos:definition "An event in which a key information service returns key information for a query."@en ;
+    rdfs:comment "Event, then EventType."@en ;
+    cov:clauseNumber "Figure1" .
+
+xkms:Validate a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xkms:ServiceExchange ;
+    owl:disjointWith xkms:Register , xkms:Reissue , xkms:Revoke , xkms:Recover ;
+    rdfs:label "validate"@en ;
+    skos:definition "An event in which a key information service judges the status of a key binding."@en ;
+    rdfs:comment "Event, then EventType."@en ;
+    cov:clauseNumber "I012f61e1d7b7b9944fe8d954bcb2d946" .
+
+xkms:Register a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xkms:ServiceExchange ;
+    owl:disjointWith xkms:Reissue , xkms:Revoke , xkms:Recover ;
+    rdfs:label "register"@en ;
+    skos:definition "An event in which a registration service binds a key."@en ;
+    rdfs:comment "Event, then EventType."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_231" .
+
+xkms:Reissue a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xkms:ServiceExchange ;
+    owl:disjointWith xkms:Revoke , xkms:Recover ;
+    rdfs:label "reissue"@en ;
+    skos:definition "An event in which a registration service issues a fresh binding for a key it already holds."@en ;
+    rdfs:comment "Event, then EventType."@en ;
+    cov:clauseNumber "Ia500663f4e4e578447407a38b9049c8b" .
+
+xkms:Revoke a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xkms:ServiceExchange ;
+    owl:disjointWith xkms:Recover ;
+    rdfs:label "revoke"@en ;
+    skos:definition "An event in which a registration service ends a key binding."@en ;
+    rdfs:comment "Event, then EventType."@en ;
+    cov:clauseNumber "I9a894fff4149d2351c24241886e3900e" .
+
+xkms:Recover a owl:Class , gufo:EventType ;
+    rdfs:subClassOf xkms:ServiceExchange ;
+    rdfs:label "recover"@en ;
+    skos:definition "An event in which a registration service returns a private key that was escrowed earlier."@en ;
+    rdfs:comment "Event, then EventType. The prior escrow is a history condition, not a cardinality."@en ;
+    cov:clauseNumber "I252433a097631dca9a2775493f39c7d7" .
+
+xkms:MessageSigning a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xkms:ServiceExchange , xkms:MessageSignatureElement ;
+    rdfs:label "message signing"@en ;
+    skos:definition "An event in which a signature value is computed over an XKMS message."@en ;
+    rdfs:comment "Event, then EventType. Not a subclass of the modeled signing. This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. Canonical XML 1.0 is not in that range. The signature element is not this event."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_14" .
+
+xkms:performs a owl:ObjectProperty ;
+    rdfs:domain xkms:XkmsService ;
+    rdfs:range xkms:ServiceExchange ;
+    rdfs:label "performs"@en ;
+    skos:definition "Relates a service to an exchange it carries out."@en .
+
+# ---------------------------------------------------------------------------
+# Key binding relator, status situations, validity qualities
+# ---------------------------------------------------------------------------
+
+xkms:KeyBinding a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    owl:disjointWith xkms:KeyBindingElement ;
+    rdfs:label "key binding"@en ;
+    skos:definition "A relationship in which a service binds key information for a client."@en ;
+    rdfs:comment "Relator, then Kind. The element that spells the relationship is not the relator."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_168" .
+
+xkms:spells a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xkms:KeyBindingElement ;
+    rdfs:range xkms:KeyBinding ;
+    rdfs:label "spells"@en ;
+    skos:definition "Relates a key-binding element to the one binding it spells."@en .
+
+xkms:ValidBinding a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith xkms:InvalidBinding , xkms:IndeterminateBinding ;
+    rdfs:label "valid binding"@en ;
+    skos:definition "The situation in which a service holds a key binding to be valid."@en ;
+    rdfs:comment "Situation, then SituationType."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_201" .
+
+xkms:InvalidBinding a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith xkms:IndeterminateBinding ;
+    rdfs:label "invalid binding"@en ;
+    skos:definition "The situation in which a service holds a key binding to be invalid."@en ;
+    rdfs:comment "Situation, then SituationType."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_201" .
+
+xkms:IndeterminateBinding a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "indeterminate binding"@en ;
+    skos:definition "The situation in which a service cannot decide whether a key binding is valid."@en ;
+    rdfs:comment "Situation, then SituationType."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_201" .
+
+xkms:NotBefore a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    owl:disjointWith xkms:NotOnOrAfter ;
+    rdfs:label "not before"@en ;
+    skos:definition "The time bound before which a key binding is not yet in force."@en ;
+    rdfs:comment "Quality, then Kind. The value is a literal on a subproperty of gufo:hasQualityValue."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_190" .
+
+xkms:NotOnOrAfter a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "not on or after"@en ;
+    skos:definition "The time bound at which a key binding stops being in force."@en ;
+    rdfs:comment "Quality, then Kind."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_190" .
+
+xkms:hasNotBeforeValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain xkms:NotBefore ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "not-before value"@en ;
+    skos:definition "The date-time literal of a not-before quality. Leap seconds and incomplete dates are a lexical limit and are not stated here."@en .
+
+xkms:hasNotOnOrAfterValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain xkms:NotOnOrAfter ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "not-on-or-after value"@en ;
+    skos:definition "The date-time literal of a not-on-or-after quality."@en .
+
+xkms:inheresIn a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain gufo:Quality ;
+    rdfs:range xkms:KeyBinding ;
+    rdfs:label "inheres in"@en ;
+    skos:definition "Relates a validity quality to the one key binding it qualifies."@en .
+
+# ---------------------------------------------------------------------------
+# Codes
+# ---------------------------------------------------------------------------
+
+xkms:MajorResultCode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xkms:success xkms:versionMismatch xkms:sender xkms:receiver xkms:represent xkms:pending )
+    ] ;
+    rdfs:label "major result code"@en ;
+    skos:definition "A closed code for the principal outcome of a request."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_118" .
+
+xkms:success a xkms:MajorResultCode ;
+    rdfs:label "Success"@en .
+xkms:versionMismatch a xkms:MajorResultCode ;
+    rdfs:label "VersionMismatch"@en .
+xkms:sender a xkms:MajorResultCode ;
+    rdfs:label "Sender"@en .
+xkms:receiver a xkms:MajorResultCode ;
+    rdfs:label "Receiver"@en .
+xkms:represent a xkms:MajorResultCode ;
+    rdfs:label "Represent"@en .
+xkms:pending a xkms:MajorResultCode ;
+    rdfs:label "Pending"@en .
+
+[ a owl:AllDifferent ;
+    owl:members ( xkms:success xkms:versionMismatch xkms:sender xkms:receiver xkms:represent xkms:pending ) ] .
+
+xkms:hasMajorResult a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xkms:ResultElement ;
+    rdfs:range xkms:MajorResultCode ;
+    rdfs:label "has major result"@en ;
+    skos:definition "Relates a result element to its one major result code."@en .
+
+xkms:ResponseMechanismValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "response mechanism"@en ;
+    skos:definition "A value naming how the requestor allows the service to answer."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_98" .
+
+xkms:mechanismPending a xkms:ResponseMechanismValue ;
+    rdfs:label "Pending"@en .
+xkms:mechanismRepresent a xkms:ResponseMechanismValue ;
+    rdfs:label "Represent"@en .
+xkms:mechanismRequestSignatureValue a xkms:ResponseMechanismValue ;
+    rdfs:label "RequestSignatureValue"@en .
+
+[ a owl:AllDifferent ;
+    owl:members ( xkms:mechanismPending xkms:mechanismRepresent xkms:mechanismRequestSignatureValue ) ] .
+
+xkms:hasResponseMechanism a owl:ObjectProperty ;
+    rdfs:domain xkms:RequestElement ;
+    rdfs:range xkms:ResponseMechanismValue ;
+    rdfs:label "has response mechanism"@en ;
+    skos:definition "Relates a request to a response mechanism it allows."@en .
+
+xkms:KeyUsageValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "key usage value"@en ;
+    skos:definition "A named use of a bound key, such as encryption, signature, or exchange."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The cryptographic algorithm is a citation."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_174" .
+
+xkms:usageEncryption a xkms:KeyUsageValue ;
+    rdfs:label "Encryption"@en .
+xkms:usageSignature a xkms:KeyUsageValue ;
+    rdfs:label "Signature"@en .
+xkms:usageExchange a xkms:KeyUsageValue ;
+    rdfs:label "Exchange"@en .
+
+[ a owl:AllDifferent ;
+    owl:members ( xkms:usageEncryption xkms:usageSignature xkms:usageExchange ) ] .
+
+xkms:ReasonCode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "reason code"@en ;
+    skos:definition "A code that explains a valid, invalid, or indeterminate status."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Agreement between the code and the status is a co-occurrence table."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_207" .
+
+# ---------------------------------------------------------------------------
+# Element type. Instances subclass the categorized base type.
+# ---------------------------------------------------------------------------
+
+xkms:XkmsElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xkms:ServiceExchange , xkms:MessageSignatureElement , xkms:BoundKeyInformation ;
+    rdfs:label "XKMS element"@en ;
+    skos:definition "An element in the XKMS namespace. It is not a service exchange and not a signature element."@en ;
+    rdfs:comment "Object, then Kind. Not a subclass of an XML element from the Fifth Edition, because the cited XML edition is the Second Edition of October 2000."@en ;
+    cov:clauseNumber "3-1-message-base" .
+
+xkms:XkmsElementType a owl:Class , gufo:Type ;
+    gufo:categorizes xkms:XkmsElement ;
+    rdfs:label "XKMS element type"@en ;
+    skos:definition "A type whose instances are the XKMS element classes. Each instance is a subclass of xkms:XkmsElement. The type is not an element."@en ;
+    rdfs:comment "Types, then Type. Uses gufo:categorizes. No local classifies property. Not an XSD element declaration from the 5 April 2012 structures edition."@en ;
+    cov:clauseNumber "3-1-message-base" .
+
+xkms:MessageElement owl:disjointWith xkms:ServiceExchange .
+
+# Foreign signature constructs. Not the modeled classes.
+xkms:MessageSignatureElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "message signature element"@en ;
+    skos:definition "The signature element carried on an XKMS message. It is the element defined by the cited 12 February 2002 signature, placed on the message."@en ;
+    rdfs:comment "Object, then Kind. Not a subclass of the modeled signature element. This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. Canonical XML 1.0 is not in that range. The class does not restate SignedInfo, Reference, or KeyInfo."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_87" .
+
+xkms:BoundKeyInformation a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xkms:MessageSignatureElement ;
+    rdfs:label "bound key information"@en ;
+    skos:definition "The key information a key binding carries. It is the key-information element of the cited 12 February 2002 signature, not a second key class."@en ;
+    rdfs:comment "Object, then Kind. Not a subclass of the modeled key-information element, because the signature ontology is not imported. This owner axiom is false of that ontology's signing: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_171" .
+
+# ---------------------------------------------------------------------------
+# Element classes. Each is an instance of the type and a subclass of the base.
+# ---------------------------------------------------------------------------
+
+xkms:MessageElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "MessageElement"@en ;
+    skos:definition "An XKMS message element, the common carrier of an identifier and an optional signature."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "3-1-1-type-messageabstracttype" .
+
+xkms:RequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:MessageElement ;
+    rdfs:label "RequestElement"@en ;
+    skos:definition "A message element that asks a service to perform one operation."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_96" .
+
+xkms:ResultElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:MessageElement ;
+    rdfs:label "ResultElement"@en ;
+    skos:definition "A message element that reports the outcome of one request."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_113" .
+
+xkms:LocateRequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:RequestElement ;
+    rdfs:label "LocateRequestElement"@en ;
+    skos:definition "A request element that asks a locate operation for key information."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_218" .
+
+xkms:LocateResultElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:ResultElement ;
+    rdfs:label "LocateResultElement"@en ;
+    skos:definition "A result element that returns key information from a locate operation."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_220" .
+
+xkms:ValidateRequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:RequestElement ;
+    rdfs:label "ValidateRequestElement"@en ;
+    skos:definition "A request element that asks a validate operation to judge a key binding."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_223" .
+
+xkms:ValidateResultElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:ResultElement ;
+    rdfs:label "ValidateResultElement"@en ;
+    skos:definition "A result element that returns the status of a validated key binding."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_225" .
+
+xkms:RegisterRequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:RequestElement ;
+    rdfs:label "RegisterRequestElement"@en ;
+    skos:definition "A request element that asks a registration service to bind a key."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "7-2-1-register-request-element-registerrequest" .
+
+xkms:RegisterResultElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:ResultElement ;
+    rdfs:label "RegisterResultElement"@en ;
+    skos:definition "A result element that returns the binding established by registration."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_312" .
+
+xkms:ReissueRequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:RequestElement ;
+    rdfs:label "ReissueRequestElement"@en ;
+    skos:definition "A request element that asks for a fresh binding of a key already known to the service."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "7-3-1-reissue-request-element-reissuerequest" .
+
+xkms:ReissueResultElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:ResultElement ;
+    rdfs:label "ReissueResultElement"@en ;
+    skos:definition "A result element that returns the binding issued again."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_316" .
+
+xkms:RevokeRequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:RequestElement ;
+    rdfs:label "RevokeRequestElement"@en ;
+    skos:definition "A request element that asks the service to end a key binding."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "7-4-1-revoke-request-element-revokerequest" .
+
+xkms:RevokeResultElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:ResultElement ;
+    rdfs:label "RevokeResultElement"@en ;
+    skos:definition "A result element that reports the outcome of revocation."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_320" .
+
+xkms:RecoverRequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:RequestElement ;
+    rdfs:label "RecoverRequestElement"@en ;
+    skos:definition "A request element that asks the service to recover a previously escrowed private key."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "7-5-1-recover-request-element-recoverrequest" .
+
+xkms:RecoverResultElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:ResultElement ;
+    rdfs:label "RecoverResultElement"@en ;
+    skos:definition "A result element that returns recovered private-key material."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_324" .
+
+xkms:CompoundRequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:RequestElement ;
+    rdfs:label "CompoundRequestElement"@en ;
+    skos:definition "A request element that carries more than one inner request."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_127" .
+
+xkms:CompoundResultElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:ResultElement ;
+    rdfs:label "CompoundResultElement"@en ;
+    skos:definition "A result element that carries the inner results of a compound request."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_129" .
+
+xkms:StatusRequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:RequestElement ;
+    rdfs:label "StatusRequestElement"@en ;
+    skos:definition "A request element that asks whether an earlier request has finished."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "3-5-1-element-statusrequest" .
+
+xkms:StatusResultElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:ResultElement ;
+    rdfs:label "StatusResultElement"@en ;
+    skos:definition "A result element that reports the progress of an earlier request."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_133" .
+
+xkms:PendingRequestElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement, xkms:RequestElement ;
+    rdfs:label "PendingRequestElement"@en ;
+    skos:definition "A request element sent to collect a result that was not ready."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_110" .
+
+xkms:MessageExtensionElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "MessageExtensionElement"@en ;
+    skos:definition "An extension element that an implementation may attach to any XKMS message."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_91" .
+
+xkms:OpaqueClientDataElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "OpaqueClientDataElement"@en ;
+    skos:definition "An element that carries client data the service does not interpret."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_93" .
+
+xkms:ResponseMechanismElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "ResponseMechanismElement"@en ;
+    skos:definition "An element that names a response mechanism the requestor will accept."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_98" .
+
+xkms:RespondWithElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "RespondWithElement"@en ;
+    skos:definition "An element that names which key data the requestor wants in the result."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_101" .
+
+xkms:PendingNotificationElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "PendingNotificationElement"@en ;
+    skos:definition "An element that tells the service how to notify the requestor that a result is ready."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_106" .
+
+xkms:RequestSignatureValueElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "RequestSignatureValueElement"@en ;
+    skos:definition "An element that echoes the signature value of the request that this result answers."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_122" .
+
+xkms:KeyBindingElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "KeyBindingElement"@en ;
+    skos:definition "The element that spells a key binding the service asserts."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_198" .
+
+xkms:UnverifiedKeyBindingElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "UnverifiedKeyBindingElement"@en ;
+    skos:definition "The element that spells key information the service has not judged."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_187" .
+
+xkms:QueryKeyBindingElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "QueryKeyBindingElement"@en ;
+    skos:definition "The element that spells the key information a locate or validate request asks about."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_210" .
+
+xkms:PrototypeKeyBindingElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "PrototypeKeyBindingElement"@en ;
+    skos:definition "The element that spells a proposed binding in a registration request."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "7-1-1-element-prototypekeybinding" .
+
+xkms:KeyUsageElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "KeyUsageElement"@en ;
+    skos:definition "An element that names a use, such as encryption or signature, for the bound key."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_174" .
+
+xkms:UseKeyWithElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "UseKeyWithElement"@en ;
+    skos:definition "An element that names an application and an identifier with which the key is used."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_178" .
+
+xkms:ValidityIntervalElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "ValidityIntervalElement"@en ;
+    skos:definition "An element that spells the time bounds of a key binding."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_190" .
+
+xkms:TimeInstantElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "TimeInstantElement"@en ;
+    skos:definition "An element that names the instant at which a query is to be judged."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_214" .
+
+xkms:AuthenticationElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "AuthenticationElement"@en ;
+    skos:definition "An element that carries shared-secret authentication of a registration request."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_290" .
+
+xkms:KeyBindingAuthenticationElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "KeyBindingAuthenticationElement"@en ;
+    skos:definition "An element that authenticates a request by a signature over the binding."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_292" .
+
+xkms:NotBoundAuthenticationElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "NotBoundAuthenticationElement"@en ;
+    skos:definition "An element that carries authentication data not bound into the request signature."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_295" .
+
+xkms:ProofOfPossessionElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "ProofOfPossessionElement"@en ;
+    skos:definition "An element that carries a signature showing possession of the private key."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_299" .
+
+xkms:PrivateKeyElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "PrivateKeyElement"@en ;
+    skos:definition "An element that carries private-key parameters returned to the client."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_302" .
+
+xkms:RevocationCodeElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "RevocationCodeElement"@en ;
+    skos:definition "An element that carries the revocation authenticator for a later revoke request."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_304" .
+
+xkms:RevocationCodeIdentifierElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "RevocationCodeIdentifierElement"@en ;
+    skos:definition "An element that carries a digest of the revocation authenticator."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_283" .
+
+xkms:RsaKeyPairElement a owl:Class , gufo:SubKind , xkms:XkmsElementType ;
+    rdfs:subClassOf xkms:XkmsElement ;
+    rdfs:label "RsaKeyPairElement"@en ;
+    skos:definition "An element that carries the parameters of an RSA key pair. It does not compute RSA."@en ;
+    rdfs:comment "Object, then SubKind. An instance of xkms:XkmsElementType, and a subclass of the categorized base type xkms:XkmsElement."@en ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_341" .
+
+[ a owl:AllDisjointClasses ; owl:members ( xkms:LocateRequestElement xkms:LocateResultElement xkms:ValidateRequestElement xkms:ValidateResultElement xkms:RegisterRequestElement xkms:RegisterResultElement xkms:ReissueRequestElement xkms:ReissueResultElement xkms:RevokeRequestElement xkms:RevokeResultElement xkms:RecoverRequestElement xkms:RecoverResultElement xkms:CompoundRequestElement xkms:CompoundResultElement xkms:StatusRequestElement xkms:StatusResultElement xkms:PendingRequestElement xkms:MessageExtensionElement xkms:OpaqueClientDataElement xkms:ResponseMechanismElement xkms:RespondWithElement xkms:PendingNotificationElement xkms:RequestSignatureValueElement xkms:KeyBindingElement xkms:UnverifiedKeyBindingElement xkms:QueryKeyBindingElement xkms:PrototypeKeyBindingElement xkms:KeyUsageElement xkms:UseKeyWithElement xkms:ValidityIntervalElement xkms:TimeInstantElement xkms:AuthenticationElement xkms:KeyBindingAuthenticationElement xkms:NotBoundAuthenticationElement xkms:ProofOfPossessionElement xkms:PrivateKeyElement xkms:RevocationCodeElement xkms:RevocationCodeIdentifierElement xkms:RsaKeyPairElement ) ] .
+
+xkms:RequestElement owl:disjointWith xkms:ResultElement .
+
+xkms:MessageElement owl:disjointWith xkms:MessageExtensionElement, xkms:OpaqueClientDataElement, xkms:ResponseMechanismElement, xkms:RespondWithElement, xkms:PendingNotificationElement, xkms:RequestSignatureValueElement, xkms:KeyBindingElement, xkms:UnverifiedKeyBindingElement, xkms:QueryKeyBindingElement, xkms:PrototypeKeyBindingElement, xkms:KeyUsageElement, xkms:UseKeyWithElement, xkms:ValidityIntervalElement, xkms:TimeInstantElement, xkms:AuthenticationElement, xkms:KeyBindingAuthenticationElement, xkms:NotBoundAuthenticationElement, xkms:ProofOfPossessionElement, xkms:PrivateKeyElement, xkms:RevocationCodeElement, xkms:RevocationCodeIdentifierElement, xkms:RsaKeyPairElement .

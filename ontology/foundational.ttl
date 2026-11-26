@@ -4,18 +4,71 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
+# Reference rows, before any axiom. This file declares no domain class.
+#
+# The document is XML Key Management Specification (XKMS 2.0),
+# W3C Recommendation 28 June 2005.
+#
+# XML Signature. Bibliographic entry [XML-SIG]: XML-Signature Syntax and
+# Processing, W3C Recommendation, 12 February 2002.
+# gufo-xmldsig11 at 657750ebe802879ee703da6aae7b1589ebc253cb models
+# "XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013".
+# The strings name different editions and different dates. The edition test fails.
+# T2. This spine does not owl:imports https://hiltonroscoe.com/ns/gufo/xmldsig#.
+# No signature class is redeclared and none is subclassed.
+# Same-edition import does not apply. An owner axiom is false of treating an
+# XKMS message signing as the modeled signing:
+# xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
+# The signature ontology states that Canonical XML 1.0 is not in that range.
+# The cited 12 February 2002 signature requires Canonical XML 1.0.
+# ontology/alignment.ttl states markup:alignsWith and names that axiom.
+# ontology/citations.ttl records both edition strings and names that axiom.
+#
+# XML 1.0. Cited: Extensible Markup Language (XML) 1.0 (Second Edition),
+# W3C Recommendation, October 2000. Modeled edition of
+# https://hiltonroscoe.com/ns/gufo/xml# is
+# "XML 1.0 Fifth Edition, 26 November 2008". T2. Not imported. Not a subclass.
+#
+# Namespaces. Cited: Namespaces in XML, W3C Recommendation, January 1999.
+# Modeled edition of https://hiltonroscoe.com/ns/gufo/xmlns# is
+# "Namespaces in XML 1.0 Third Edition, 8 December 2009". T2. Not imported.
+#
+# XML Schema Structures. Cited: XML Schema Part 1: Structures Second Edition,
+# W3C Recommendation 28 October 2004. The family model is the 5 April 2012
+# edition. T2. Not imported. Element declarations are types in this namespace.
+# ValidationRun is not used and is not declared.
+#
+# XML Schema Datatypes. Cited: XML Schema Part 2: Datatypes Second Edition,
+# W3C Recommendation 28 October 2004. The family model is the 5 April 2012
+# edition. T2. Not imported. No datatype class is redeclared.
+#
+# XML Encryption, 10 December 2002; SOAP Version 1.2 Part 1, 24 June 2003;
+# RFC 2119, March 1997; and the other bibliographic entries are citations.
+# No class from those documents is declared here.
+# Exclusive XML Canonicalization is named by a namespace URI and has no dated
+# bibliographic entry in this recommendation. It is a citation. The event is
+# not imported and is not redeclared.
+#
+# gUFO and markup are the spine imports. They are not reference-table rows.
+# alignsWith stays https://hiltonroscoe.com/ns/gufo/markup#alignsWith.
+
 <https://hiltonroscoe.com/ns/gufo/xkms#> a owl:Ontology ;
     owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "gUFO-XKMS 2.0 spine"@en ;
     rdfs:comment """
-        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
-        No domain class is declared. Before the first axiom of a construct,
-        write the reference decision in this comment. Add classes from
-        docs/clause-map.md. Do not add a gufo:Kind of gufo:Object to give
-        the spine a class. Follow gufo-harness/docs/gufo-use-rules.md for
-        the gUFO stereotype of each class. Do not paste specification text.
-        Publication, formal language, constraint, violation, amends, and alignsWith
-        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        Spine of XML Key Management Specification (XKMS 2.0),
+        W3C Recommendation 28 June 2005.
+        Imports gUFO and markup only. No domain class is declared in this file.
+        XML-Signature Syntax and Processing, 12 February 2002, is not the modeled
+        edition XML Signature Syntax and Processing Version 1.1, 11 April 2013.
+        This spine does not import https://hiltonroscoe.com/ns/gufo/xmldsig#.
+        This owner axiom is false of an XKMS message signing:
+        xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
+        Canonical XML 1.0 is not in that range.
+        Signature classes are not redeclared and are not subclasses.
+        XML 1.0 Second Edition, October 2000, and Namespaces in XML, January 1999,
+        are citations of different editions. Structures classes are not redeclared.
+        Do not paste specification text.
         xkms:specQuote is declared for local fidelity checks and must stay unused.
         Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
     """@en .

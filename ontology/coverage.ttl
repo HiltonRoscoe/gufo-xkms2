@@ -5,5 +5,850 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <https://hiltonroscoe.com/ns/gufo/xkms#coverage> a owl:Ontology ;
-    dc:title "gUFO-XKMS 2.0 clause coverage"@en ;
-    rdfs:comment "One registry entry per manifest leaf. No entries yet. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+    dc:title "XKMS 2.0 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+xkms:Coverage-001 a cov:ClauseCoverage ;
+    cov:clauseNumber "title" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML Key Management Specification (XKMS 2.0) is front matter. The recommendation is xkms:XkmsRecommendation on the dated status heading. This heading adds no class." .
+
+xkms:Coverage-002 a cov:ClauseCoverage ;
+    cov:clauseNumber "version" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Version 2.0 is front matter. The recommendation is xkms:XkmsRecommendation on the dated status heading. This heading adds no class." .
+
+xkms:Coverage-003 a cov:ClauseCoverage ;
+    cov:clauseNumber "W3C-doctype" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:XkmsRecommendation .
+
+xkms:Coverage-004 a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Abstract is front matter. The recommendation is xkms:XkmsRecommendation on the dated status heading. This heading adds no class." .
+
+xkms:Coverage-005 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Status of this document is front matter. The recommendation is xkms:XkmsRecommendation on the dated status heading. This heading adds no class." .
+
+xkms:Coverage-006 a cov:ClauseCoverage ;
+    cov:clauseNumber "toc" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Table of Contents is front matter. The recommendation is xkms:XkmsRecommendation on the dated status heading. This heading adds no class." .
+
+xkms:Coverage-007 a cov:ClauseCoverage ;
+    cov:clauseNumber "table-of-figures" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Table of Figures is front matter. The recommendation is xkms:XkmsRecommendation on the dated status heading. This heading adds no class." .
+
+xkms:Coverage-008 a cov:ClauseCoverage ;
+    cov:clauseNumber "1-introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:XkmsLanguage .
+
+xkms:Coverage-009 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.1 gives requirement-word meanings by citation of RFC 2119, March 1997, recorded as xkms:citedRfc2119. Those sentences state when a requirement word is used. The citation is the record." .
+
+xkms:Coverage-010 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:XkmsApplication, xkms:XkmsService, xkms:Client, xkms:PayloadSecurity, xkms:MessageSigning .
+
+xkms:Coverage-011 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_20a" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:XkmsNamespace .
+
+xkms:Coverage-012 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_27" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "1.4   Key Information Service Overview  (Non-Normative) does not add a normative class. The recommendation individual is xkms:XkmsRecommendation. Bibliographic entries are individuals in ontology/citations.ttl." .
+
+xkms:Coverage-013 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_31" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "1.5   Key Registration Service Overview  (Non-Normative) does not add a normative class. The recommendation individual is xkms:XkmsRecommendation. Bibliographic entries are individuals in ontology/citations.ttl." .
+
+xkms:Coverage-014 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_35" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "1.6   Structure  of this document introduces services and exchanges that are classes on the sections that define them. This overview does not add a second class." .
+
+xkms:Coverage-015 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_36" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:ServiceExchange, xkms:TwoPhaseExchange .
+
+xkms:Coverage-016 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_44" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.1   All Messages does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-017 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_45" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.1.1 Example is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-018 a cov:ClauseCoverage ;
+    cov:clauseNumber "1noOYHt5Lx7xUuizWZLOMw==" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.2   Request Types does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-019 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_48" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.3   Responses does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-020 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_49" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Returning Pending only when that response mechanism was requested relates a result code on one message to a value on a different message. xkms:pending and xkms:mechanismPending are the codes. The cross-message check is a protocol step, not a cardinality." .
+
+xkms:Coverage-021 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_53" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.4.1   Synchronous Request / Response does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-022 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_54" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.4.2  Example is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-023 a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-2-1-request" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.4.2.1  Request does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-024 a cov:ClauseCoverage ;
+    cov:clauseNumber "I6d995b8d05a9a2ce0573d29e32ab9441" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.4.2.2  Response does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-025 a cov:ClauseCoverage ;
+    cov:clauseNumber "I089b18dc1a520b26e2e6689dd3a5a820" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.5   Asynchronous Processing does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-026 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_55" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The initial asynchronous steps copy an identifier, require an absent nonce, and schedule work. xkms:RequestElement, xkms:ResultElement, and xkms:ServiceExchange are the terms. Scheduling and nonce absence are a procedure." .
+
+xkms:Coverage-027 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_56" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.5.2  Status Request does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-028 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_56a" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.5.3  Pending Request does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-029 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_58" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.5.4  Example is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-030 a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-4-1-request" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.5.4.1  Request does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-031 a cov:ClauseCoverage ;
+    cov:clauseNumber "I6227979ae4073f2b3b145db7a488ce16" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.5.4.2  Response does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-032 a cov:ClauseCoverage ;
+    cov:clauseNumber "I98366e407a2a78dff79687dbdb4d974c" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.5.4.3  Notification does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-033 a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-4-4-pending-request" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.5.4.4  Pending Request does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-034 a cov:ClauseCoverage ;
+    cov:clauseNumber "I6045ff8b2eb204edb538be1fa22e340a" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.5.4.5  Response does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-035 a cov:ClauseCoverage ;
+    cov:clauseNumber "I4da52fc78e0391a11257d64926cd184c" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Returning Represent only when that response mechanism was requested relates two messages. xkms:represent, xkms:mechanismRepresent, and xkms:TwoPhaseExchange are the terms. The cross-message check is a protocol step, not a cardinality." .
+
+xkms:Coverage-036 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_66" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The two phases defer processing and then repeat it with a nonce. Nonce construction is a byte procedure. xkms:TwoPhaseExchange is the exchange. The steps are not a cardinality." .
+
+xkms:Coverage-037 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_68" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Nonce construction is a cryptographic byte procedure. xkms:TwoPhaseExchange is the exchange. The procedure is not an OWL restriction." .
+
+xkms:Coverage-038 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_74" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.6.3  Example is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-039 a cov:ClauseCoverage ;
+    cov:clauseNumber "2-6-3-1-request-1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.6.3.1  Request 1 does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-040 a cov:ClauseCoverage ;
+    cov:clauseNumber "Ia1d6ca7a067fdd545f1a1396d2f26779" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.6.3.2  Response 1 does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-041 a cov:ClauseCoverage ;
+    cov:clauseNumber "Idbc77142059a3a51c9eccd2425d77757" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.6.3.3  Request 2 does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-042 a cov:ClauseCoverage ;
+    cov:clauseNumber "I47804adaec32e34afeecdb51f3e0f765" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.6.3.4  Response 2 does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-043 a cov:ClauseCoverage ;
+    cov:clauseNumber "I3b0111d2232507a56444c1bc85409a94" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.7   Two-Phase Protocol with Asynchronous  Processing does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-044 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An outer result other than success excludes inner responses. That is a condition on a tree of results. xkms:CompoundRequestElement and xkms:CompoundResultElement are the elements. Absence of children is not a cardinality." .
+
+xkms:Coverage-045 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_83" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.8.1  Example is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-046 a cov:ClauseCoverage ;
+    cov:clauseNumber "2-8-1-1-request-1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.8.1.1  Request 1 does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-047 a cov:ClauseCoverage ;
+    cov:clauseNumber "If8e63d729384ad35498e7b65b3dc785e" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.8.1.2  Response 1 does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-048 a cov:ClauseCoverage ;
+    cov:clauseNumber "I42604b6f40f46b74b5c30077100fe8e9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2.9   Security Binding states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-049 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_85" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3  Message Syntax does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-050 a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-message-base" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:XkmsElement, xkms:XkmsElementType .
+
+xkms:Coverage-051 a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-1-type-messageabstracttype" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:MessageElement .
+
+xkms:Coverage-052 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_87" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The empty identifier is a ban on one lexical value, and isolation from ancestral XML is a procedure over the surrounding tree. Exclusive canonicalization support is xkms:ExclusiveCanonicalizationSupport. The algorithm is not implemented. This owner axiom is false of treating the message signing as the modeled signing: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. Canonical XML 1.0 is not in that range. xkms:MessageSigning is not a subclass of that signing." .
+
+xkms:Coverage-053 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_91" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:MessageExtensionElement .
+
+xkms:Coverage-054 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_93" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:OpaqueClientDataElement .
+
+xkms:Coverage-055 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_96" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.2  Request Message does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-056 a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-1-type-requestabstracttype" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A pending-notification child is allowed only together with the Pending response mechanism. That co-occurrence is a grammar inside one request. xkms:RequestElement, xkms:PendingNotificationElement, and xkms:mechanismPending are the terms. The pair is not one cardinality." .
+
+xkms:Coverage-057 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_98" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:ResponseMechanismElement .
+
+xkms:Coverage-058 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_101" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:RespondWithElement .
+
+xkms:Coverage-059 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_106" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:PendingNotificationElement .
+
+xkms:Coverage-060 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_110" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RespondWith is excluded as a child of a pending request. Child exclusion is a grammar. xkms:PendingRequestElement and xkms:RespondWithElement are the elements." .
+
+xkms:Coverage-061 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_113" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.3  Response Message does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-062 a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-1-element-result" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A Represent result requires a non-empty nonce, and a response needs unpredictable identifier bytes. The nonce test is lexical. Unpredictable bytes are a generation procedure. xkms:ResultElement and xkms:represent are the terms." .
+
+xkms:Coverage-063 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_118" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Acting on Represent requires the two-phase exchange and the same nonce bytes. Nonce equality is a byte comparison. xkms:represent and xkms:TwoPhaseExchange are the terms." .
+
+xkms:Coverage-064 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_122" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The requestor rejects a response when signature-value bytes differ or the request was not authenticated. Byte equality is a comparison procedure. xkms:RequestSignatureValueElement is the element." .
+
+xkms:Coverage-065 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_126" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.4  Compound Requests does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-066 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_127" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RespondWith is excluded as a direct child of a compound request. Child exclusion is a grammar. xkms:CompoundRequestElement and xkms:RespondWithElement are the elements." .
+
+xkms:Coverage-067 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_129" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:CompoundResultElement .
+
+xkms:Coverage-068 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_131" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.5  Status Request does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-069 a cov:ClauseCoverage ;
+    cov:clauseNumber "3-5-1-element-statusrequest" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RespondWith is excluded as a child of a status request. Child exclusion is a grammar. xkms:StatusRequestElement and xkms:RespondWithElement are the elements." .
+
+xkms:Coverage-070 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_133" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:StatusResultElement .
+
+xkms:Coverage-071 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_135" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:KeyInformationService .
+
+xkms:Coverage-072 a cov:ClauseCoverage ;
+    cov:clauseNumber "Figure1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:Locate .
+
+xkms:Coverage-073 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_145" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.1.1   Example: Data Encryption is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-074 a cov:ClauseCoverage ;
+    cov:clauseNumber "I809ca03cf85b3cb466859694dbd0627d" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.1.2   Example: Document Signature is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-075 a cov:ClauseCoverage ;
+    cov:clauseNumber "I012f61e1d7b7b9944fe8d954bcb2d946" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:Validate .
+
+xkms:Coverage-076 a cov:ClauseCoverage ;
+    cov:clauseNumber "FigureTier2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.2.1   Example: Document Signature is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-077 a cov:ClauseCoverage ;
+    cov:clauseNumber "Icf608e9e8b07468fde1b7ee5449fe831" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.3   Using Locate and Validate introduces services and exchanges that are classes on the sections that define them. This overview does not add a second class." .
+
+xkms:Coverage-078 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_162" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.3.1   DNS Integration does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-079 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_167" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "5   Key Information Service Message Set does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-080 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_168" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:KeyBinding .
+
+xkms:Coverage-081 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_171" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Clients are told not to treat a key-binding identifier as stable or as a serial number from an underlying certificate. That is guidance about identifiers. xkms:KeyBinding is the relator. xkms:BoundKeyInformation is not a subclass of the modeled key-information element." .
+
+xkms:Coverage-082 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_174" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A key usage the associated algorithm does not support is ignored. That rule depends on algorithm capabilities, which are citations and are not implemented. xkms:KeyUsageElement is the element." .
+
+xkms:Coverage-083 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_178" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:UseKeyWithElement .
+
+xkms:Coverage-084 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_187" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:UnverifiedKeyBindingElement .
+
+xkms:Coverage-085 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_190" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A complete date and the exclusion of leap seconds are constraints on the lexical space of time values. xsd:dateTime does not state those exclusions. xkms:NotBefore and xkms:NotOnOrAfter are the qualities." .
+
+xkms:Coverage-086 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_198" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:KeyBindingElement .
+
+xkms:Coverage-087 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_201" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The status value has to agree with the reason children that are present. That co-occurrence is a table. xkms:ValidBinding, xkms:InvalidBinding, and xkms:IndeterminateBinding are disjoint situations. The table is not one cardinality." .
+
+xkms:Coverage-088 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_207" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:ReasonCode .
+
+xkms:Coverage-089 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_210" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An unsupported or out-of-range time selects a result code. That selection is a service decision. xkms:TimeInstantElement and xkms:QueryKeyBindingElement are the elements." .
+
+xkms:Coverage-090 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_214" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A complete date is a constraint on the lexical space of a time value. xsd:dateTime does not state that exclusion. xkms:TimeInstantElement is the element." .
+
+xkms:Coverage-091 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_217" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:LocateRequestElement .
+
+xkms:Coverage-092 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_218" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:LocateRequestElement .
+
+xkms:Coverage-093 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_220" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:LocateResultElement .
+
+xkms:Coverage-094 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_222" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:ValidateRequestElement .
+
+xkms:Coverage-095 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_223" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:ValidateRequestElement .
+
+xkms:Coverage-096 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_225" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:ValidateResultElement .
+
+xkms:Coverage-097 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_227" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:KeyRegistrationService .
+
+xkms:Coverage-098 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_231" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:Register .
+
+xkms:Coverage-099 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_241" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.1.1   Example: Registration of Client-Generated Key Pair is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-100 a cov:ClauseCoverage ;
+    cov:clauseNumber "Ia26450ebe93f62b3b3ab137fc6a61c36" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.1.2   Example: Registration of Service-Generated Key Pair is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-101 a cov:ClauseCoverage ;
+    cov:clauseNumber "Ia500663f4e4e578447407a38b9049c8b" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:Reissue .
+
+xkms:Coverage-102 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_254" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.2.1   Example: Reissue is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-103 a cov:ClauseCoverage ;
+    cov:clauseNumber "I9a894fff4149d2351c24241886e3900e" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:Revoke .
+
+xkms:Coverage-104 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_259" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.3.1   Example: Revocation is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-105 a cov:ClauseCoverage ;
+    cov:clauseNumber "I252433a097631dca9a2775493f39c7d7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Recovery is allowed only when the private key was escrowed earlier. That is a history condition across requests. xkms:Recover is the event. The history is not a cardinality." .
+
+xkms:Coverage-106 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_265" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.4.1   Example: Key Recovery is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-107 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_269" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.5   Request Authentication does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-108 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_277a" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "7   Key Registration Service Message Set does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-109 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_279" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "7.1   Common Elements does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-110 a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-1-element-prototypekeybinding" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:PrototypeKeyBindingElement .
+
+xkms:Coverage-111 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_283" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:RevocationCodeIdentifierElement .
+
+xkms:Coverage-112 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_290" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:AuthenticationElement .
+
+xkms:Coverage-113 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_292" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:KeyBindingAuthenticationElement .
+
+xkms:Coverage-114 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_295" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Not-bound authentication is allowed only when the transport already protects confidentiality and integrity. That dependence is on a binding outside the message. xkms:NotBoundAuthenticationElement is the element. SOAP and HTTP are citations." .
+
+xkms:Coverage-115 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_299" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:ProofOfPossessionElement .
+
+xkms:Coverage-116 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_302" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:PrivateKeyElement .
+
+xkms:Coverage-117 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_304" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:RevocationCodeElement .
+
+xkms:Coverage-118 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_310" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "7.2   Register does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-119 a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-1-register-request-element-registerrequest" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A service that requires proof of possession returns a sender result when the element is absent. Not every service requires it, so the absence is not a universal cardinality. xkms:RegisterRequestElement and xkms:ProofOfPossessionElement are the elements." .
+
+xkms:Coverage-120 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_312" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:RegisterResultElement .
+
+xkms:Coverage-121 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_314" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "7.3   Reissue does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-122 a cov:ClauseCoverage ;
+    cov:clauseNumber "7-3-1-reissue-request-element-reissuerequest" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A service that requires proof of possession returns a sender result when the element is absent. Not every service requires it, so the absence is not a universal cardinality. xkms:ReissueRequestElement and xkms:ProofOfPossessionElement are the elements." .
+
+xkms:Coverage-123 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_316" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:ReissueResultElement .
+
+xkms:Coverage-124 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_318" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "7.4   Revoke does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-125 a cov:ClauseCoverage ;
+    cov:clauseNumber "7-4-1-revoke-request-element-revokerequest" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "7.4.1  Revoke Request  Element  <RevokeRequest> does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-126 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_320" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:RevokeResultElement .
+
+xkms:Coverage-127 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_322" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "7.5   Recover does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-128 a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-1-recover-request-element-recoverrequest" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:RecoverRequestElement .
+
+xkms:Coverage-129 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_324" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:RecoverResultElement .
+
+xkms:Coverage-130 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_326" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "8   Cryptographic Algorithm Specific Parameters does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-131 a cov:ClauseCoverage ;
+    cov:clauseNumber "8-1-use-of-limited-use-shared-secret-data" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Enough entropy to resist a dictionary attack is a measure of a secret. OWL does not state entropy. xkms:PrivateKeyElement carries private-key parameters. The entropy test is a procedure." .
+
+xkms:Coverage-132 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_339" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "8.2   Private Key Parameters shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-133 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_341" ;
+    cov:status "encoded" ;
+    cov:addressedBy xkms:RsaKeyPairElement .
+
+xkms:Coverage-134 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_343" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Conformance is behavior over requests: at least one successful operation, a formatted result for every request, HTTP, and SOAP 1.2 encapsulation of 24 June 2003. Behavior over every input is not a cardinality. xkms:ConformingService is the role. When signature is supported, exclusive canonicalization support is xkms:ExclusiveCanonicalizationSupport. This owner axiom is false of the modeled signing: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization." .
+
+xkms:Coverage-135 a cov:ClauseCoverage ;
+    cov:clauseNumber "AutoNumber6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10   Security Considerations states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-136 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_355" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.1   Replay Attacks states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-137 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_358" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.2   Denial of Service states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-138 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_359" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.3   Recovery Policy states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-139 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_362" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.4   Security of Limited Use Shared Secret states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-140 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_363" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.5   Confidentiality of Opaque Client Data states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-141 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_365" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Keeping not-bound authentication confidential and bound to the request is an operational control. xkms:NotBoundAuthenticationElement is the element. The control is not a cardinality." .
+
+xkms:Coverage-142 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_367" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.7   Signature Oracle states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-143 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_369" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.8   Privacy states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-144 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_370" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Protecting the pass phrase that encrypts a service-generated private key is an operational control on an out-of-band channel. xkms:PrivateKeyElement is the element. Shared-secret support is not a cipher." .
+
+xkms:Coverage-145 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_372a" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.10   Message Length Disclosure Vulnerabilities states an operational caution. xkms:MessageSigning is the signing event and xkms:XkmsService is the service. The caution is not a cardinality on a message." .
+
+xkms:Coverage-146 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_373" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Checking that a signed SOAP message covers every byte of the XKMS message is a byte-range procedure. xkms:MessageSigning is the event. This owner axiom is false of subclassing the modeled signing: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. SOAP is a citation." .
+
+xkms:Coverage-147 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_373a" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A   Schemas states XML Schema particles. Occurrence and order are a regular language. A cardinality does not state that order. The element types are classes in ontology/protocol.ttl." .
+
+xkms:Coverage-148 a cov:ClauseCoverage ;
+    cov:clauseNumber "a-1-xkms-schema" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A.1   XKMS Schema states XML Schema particles. Occurrence and order are a regular language. A cardinality does not state that order. The element types are classes in ontology/protocol.ttl." .
+
+xkms:Coverage-149 a cov:ClauseCoverage ;
+    cov:clauseNumber "appendix-b-service-location-configuration-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix B   Service Location Configuration (Non-Normative) does not add a normative class. The recommendation individual is xkms:XkmsRecommendation. Bibliographic entries are individuals in ontology/citations.ttl." .
+
+xkms:Coverage-150 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_374" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Choosing an SRV target by priority and weight is the algorithm in RFC 2782, February 2000. That algorithm is not an OWL restriction. Trust in discovered data is deferred to xkms:Validate. No DNS class is declared." .
+
+xkms:Coverage-151 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_378" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "B.1.1  Examples is an illustration of a message already typed by an element class. The sample octets are not a production and are not an individual of one." .
+
+xkms:Coverage-152 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_382" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix C   Sample Protocol Exchanges (Non-Normative) shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-153 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_383" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.1   Authentication Computation shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-154 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_384" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.1.1   Alice Registration Authentication Key does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-155 a cov:ClauseCoverage ;
+    cov:clauseNumber "c-1-2-bob-registration-authentication-key" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.1.2   Bob Registration Authentication Key does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-156 a cov:ClauseCoverage ;
+    cov:clauseNumber "c-1-3-bob-registration-private-key-encryption" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.1.3   Bob Registration Private Key Encryption does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-157 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_385" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.1.4   Bob Recovery Private Key Encryption does not add a class beyond the message, service, and event classes in ontology/protocol.ttl. Any remaining sentence is a procedure or a sample, not a cardinality." .
+
+xkms:Coverage-158 a cov:ClauseCoverage ;
+    cov:clauseNumber "c-2-pass-phrase-computation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.2   Pass Phrase Computation shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-159 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_386" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.2.1   Alice Pass Phrase Computation shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-160 a cov:ClauseCoverage ;
+    cov:clauseNumber "c-2-2-bob-pass-phrase-computation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.2.2   Bob Pass Phrase Computation shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-161 a cov:ClauseCoverage ;
+    cov:clauseNumber "c-3-private-key-parameters" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.3  Private Key Parameters shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-162 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_387" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.3.1   Alice Private Key Parameters shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-163 a cov:ClauseCoverage ;
+    cov:clauseNumber "c-3-2-bob-private-key-parameters" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.3.2   Bob Private Key Parameters shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-164 a cov:ClauseCoverage ;
+    cov:clauseNumber "c-3-3-xkms-service-private-key-parameters" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "C.3.3   XKMS Service Private Key Parameters shows byte computations such as HMAC. Those computations are procedures cited from RFC 2104. They are not an OWL implementation of the hash." .
+
+xkms:Coverage-165 a cov:ClauseCoverage ;
+    cov:clauseNumber "appendix-d-references-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix D   References (Non-Normative) does not add a normative class. The recommendation individual is xkms:XkmsRecommendation. Bibliographic entries are individuals in ontology/citations.ttl." .
+
+xkms:Coverage-166 a cov:ClauseCoverage ;
+    cov:clauseNumber "XAdES" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E   Acknowledgments (Non-Normative) does not add a normative class. The recommendation individual is xkms:XkmsRecommendation. Bibliographic entries are individuals in ontology/citations.ttl." .
+
+xkms:Coverage-167 a cov:ClauseCoverage ;
+    cov:clauseNumber "XKMS_2_0_Paragraph_414" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix F Changes (Non-Normative) does not add a normative class. The recommendation individual is xkms:XkmsRecommendation. Bibliographic entries are individuals in ontology/citations.ttl." .
+
+xkms:Coverage-168 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-in-the-xkms-schema-between-pr-and-recommendation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Changes in the XKMS Schema between PR and Recommendation states XML Schema particles. Occurrence and order are a regular language. A cardinality does not state that order. The element types are classes in ontology/protocol.ttl." .
+
+xkms:Coverage-169 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-in-the-xkms-specification-between-pr-and-recommendation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Changes in the XKMS Specification between PR and Recommendation does not add a normative class. The recommendation individual is xkms:XkmsRecommendation. Bibliographic entries are individuals in ontology/citations.ttl." .

@@ -266,7 +266,7 @@ xkms:Coverage-051 a cov:ClauseCoverage ;
 xkms:Coverage-052 a cov:ClauseCoverage ;
     cov:clauseNumber "XKMS_2_0_Paragraph_87" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "The empty identifier is a ban on one lexical value, and isolation from ancestral XML is a procedure over the surrounding tree. Exclusive canonicalization support is xkms:ExclusiveCanonicalizationSupport. The algorithm is not implemented. This owner axiom is false of treating the message signing as the modeled signing: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. Canonical XML 1.0 is not in that range. xkms:MessageSigning is not a subclass of that signing." .
+    cov:nonAxiomatizationRationale "The empty identifier is a ban on one lexical value, and isolation from ancestral XML is a procedure over the surrounding tree. Exclusive canonicalization support is xkms:ExclusiveCanonicalizationSupport. The algorithm is not implemented. xkms:MessageSigning is not a subclass of the modeled signing, because the cited signature is 12 February 2002 and the modeled edition is 11 April 2013." .
 
 xkms:Coverage-053 a cov:ClauseCoverage ;
     cov:clauseNumber "XKMS_2_0_Paragraph_91" ;
@@ -676,7 +676,7 @@ xkms:Coverage-133 a cov:ClauseCoverage ;
 xkms:Coverage-134 a cov:ClauseCoverage ;
     cov:clauseNumber "XKMS_2_0_Paragraph_343" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Conformance is behavior over requests: at least one successful operation, a formatted result for every request, HTTP, and SOAP 1.2 encapsulation of 24 June 2003. Behavior over every input is not a cardinality. xkms:ConformingService is the role. When signature is supported, exclusive canonicalization support is xkms:ExclusiveCanonicalizationSupport. This owner axiom is false of the modeled signing: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization." .
+    cov:nonAxiomatizationRationale "Conformance is behavior over requests: at least one successful operation, a formatted result for every request, HTTP, and SOAP 1.2 encapsulation of 24 June 2003. Behavior over every input is not a cardinality. xkms:ConformingService is the role. When signature is supported, exclusive canonicalization support is xkms:ExclusiveCanonicalizationSupport." .
 
 xkms:Coverage-135 a cov:ClauseCoverage ;
     cov:clauseNumber "AutoNumber6" ;
@@ -736,7 +736,7 @@ xkms:Coverage-145 a cov:ClauseCoverage ;
 xkms:Coverage-146 a cov:ClauseCoverage ;
     cov:clauseNumber "XKMS_2_0_Paragraph_373" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Checking that a signed SOAP message covers every byte of the XKMS message is a byte-range procedure. xkms:MessageSigning is the event. This owner axiom is false of subclassing the modeled signing: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. SOAP is a citation." .
+    cov:nonAxiomatizationRationale "Checking that a signed SOAP message covers every byte of the XKMS message is a byte-range procedure. xkms:MessageSigning is the event. SOAP is a citation." .
 
 xkms:Coverage-147 a cov:ClauseCoverage ;
     cov:clauseNumber "XKMS_2_0_Paragraph_373a" ;

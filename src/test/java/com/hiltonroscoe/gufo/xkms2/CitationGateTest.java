@@ -40,8 +40,10 @@ class CitationGateTest {
                 "https://hiltonroscoe.com/ns/gufo/coverage#")) {
             assertFalse(text.contains("owl:imports <" + iri + ">"), iri);
         }
-        assertTrue(text.contains("xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization"),
-                "the citation names the false owner axiom");
+        assertTrue(text.contains("12 February 2002"), "the citation keeps the cited signature edition");
+        assertTrue(text.contains("11 April 2013"), "the citation keeps the modeled signature edition");
+        assertFalse(text.contains("xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization"),
+                "that range is not a false owner axiom of an XKMS signing");
 
         var cqs = CqCatalog.read(ROOT.resolve("cq/citations-cq.ttl"));
         var openWorld = cqs.stream().filter(CqSpec::openWorldNegative).map(CqSpec::id).toList();

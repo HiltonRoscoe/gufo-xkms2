@@ -8,9 +8,7 @@ Cited edition, bibliographic entry [XML-SIG]: XML-Signature Syntax and Processin
 
 Modeled edition, spine comment of `gufo-xmldsig11` at `657750ebe802879ee703da6aae7b1589ebc253cb`: XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013.
 
-The strings do not name the same edition or the same date. The entry is one dated recommendation, not an implementation-defined alternative. T2. The spine does not import `https://hiltonroscoe.com/ns/gufo/xmldsig#`. No signature class is redeclared. No signature class is subclassed.
-
-This owner axiom is false of an XKMS message signing: `xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization`. The signature ontology states that Canonical XML 1.0 is not in that range. The cited signature requires Canonical XML 1.0. `ontology/citations.ttl` and `markup:alignsWith` in `ontology/alignment.ttl` name that axiom.
+The strings do not name the same edition or the same date. The entry is one dated recommendation, not an implementation-defined alternative. T2. The spine does not import `https://hiltonroscoe.com/ns/gufo/xmldsig#`. No signature class is redeclared. No signature class is subclassed. `ontology/citations.ttl` records both edition strings, and `markup:alignsWith` in `ontology/alignment.ttl` links the message signing, the signature element, and the bound key information.
 
 ## Other incorporated documents
 

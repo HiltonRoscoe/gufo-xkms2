@@ -12,8 +12,7 @@
 # XML-Signature Syntax and Processing, 12 February 2002, is not
 # XML Signature Syntax and Processing Version 1.1, 11 April 2013.
 # This module does not owl:imports https://hiltonroscoe.com/ns/gufo/xmldsig#.
-# This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
-# Canonical XML 1.0 is not in that range. No signature class is redeclared or subclassed.
+# The cited edition and the modeled edition differ, so no signature class is redeclared or subclassed.
 # XML 1.0 Second Edition, October 2000, and Namespaces in XML, January 1999, are not imported.
 # A classifying class is xkms:XkmsElementType, a gufo:Type. It uses gufo:categorizes.
 # Its instances subclass xkms:XkmsElement. There is no local classifies property.
@@ -26,8 +25,7 @@
         The service is an object. An exchange is an event. A message element is not that event.
         A key binding is a relator. The element that spells it is not the relator.
         A message signing is an event. It is not the signature element.
-        This owner axiom is false of that signing:
-        xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
+        The cited signature is 12 February 2002 and the modeled signature is 11 April 2013.
         No signature class is declared under a signature name, and none is subclassed.
     """@en .
 
@@ -194,7 +192,7 @@ xkms:MessageSigning a owl:Class , gufo:EventType ;
     owl:disjointWith xkms:ServiceExchange , xkms:MessageSignatureElement ;
     rdfs:label "message signing"@en ;
     skos:definition "An event in which a signature value is computed over an XKMS message."@en ;
-    rdfs:comment "Event, then EventType. Not a subclass of the modeled signing. This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. Canonical XML 1.0 is not in that range. The signature element is not this event."@en ;
+    rdfs:comment "Event, then EventType. Not a subclass of the modeled signing, because the cited signature is 12 February 2002 and the modeled edition is 11 April 2013. The signature element is not this event."@en ;
     cov:clauseNumber "XKMS_2_0_Paragraph_14" .
 
 xkms:performs a owl:ObjectProperty ;
@@ -390,7 +388,7 @@ xkms:MessageSignatureElement a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:FunctionalComplex ;
     rdfs:label "message signature element"@en ;
     skos:definition "The signature element carried on an XKMS message. It is the element defined by the cited 12 February 2002 signature, placed on the message."@en ;
-    rdfs:comment "Object, then Kind. Not a subclass of the modeled signature element. This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. Canonical XML 1.0 is not in that range. The class does not restate SignedInfo, Reference, or KeyInfo."@en ;
+    rdfs:comment "Object, then Kind. Not a subclass of the modeled signature element, because the cited signature is 12 February 2002 and the modeled edition is 11 April 2013. The class does not restate SignedInfo, Reference, or KeyInfo."@en ;
     cov:clauseNumber "XKMS_2_0_Paragraph_87" .
 
 xkms:BoundKeyInformation a owl:Class , gufo:Kind ;
@@ -398,7 +396,7 @@ xkms:BoundKeyInformation a owl:Class , gufo:Kind ;
     owl:disjointWith xkms:MessageSignatureElement ;
     rdfs:label "bound key information"@en ;
     skos:definition "The key information a key binding carries. It is the key-information element of the cited 12 February 2002 signature, not a second key class."@en ;
-    rdfs:comment "Object, then Kind. Not a subclass of the modeled key-information element, because the signature ontology is not imported. This owner axiom is false of that ontology's signing: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization."@en ;
+    rdfs:comment "Object, then Kind. Not a subclass of the modeled key-information element, because the cited signature is 12 February 2002 and the modeled edition is 11 April 2013. The signature ontology is not imported."@en ;
     cov:clauseNumber "XKMS_2_0_Paragraph_171" .
 
 # ---------------------------------------------------------------------------

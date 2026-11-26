@@ -19,9 +19,7 @@
         Bibliographic entries of XKMS 2.0, W3C Recommendation 28 June 2005.
         The cited signature is XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002.
         The modeled signature is XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013.
-        This owner axiom is false of an XKMS message signing:
-        xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
-        Canonical XML 1.0 is not in that range. Not a subclass. Not an import.
+        The editions differ. Not a subclass. Not an import.
     """@en .
 
 # The imported vocabulary declares these. They are repeated here so the
@@ -34,7 +32,7 @@ xkms:citedXmlSignature a markup:ReferencedPublication ;
     rdfs:label "XML Signature as cited by XKMS 2.0"@en ;
     cit:citedEdition "XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmldsig#> ;
-    rdfs:comment "This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. The signature ontology states that Canonical XML 1.0 is not in that range. XKMS cites the 12 February 2002 signature, whose required canonicalization is Canonical XML 1.0. Not a subclass. Not an import. SignedInfo, Reference, DigestMethod, and KeyInfo are not redeclared." .
+    rdfs:comment "XKMS cites the 12 February 2002 signature. The modeled signature is the 11 April 2013 recommendation. The editions differ. Not a subclass. Not an import. SignedInfo, Reference, DigestMethod, and KeyInfo are not redeclared." .
 
 <https://hiltonroscoe.com/ns/gufo/xmldsig#> cit:modeledEdition "XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013"^^xsd:string .
 

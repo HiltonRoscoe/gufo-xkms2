@@ -16,13 +16,10 @@
 # The strings name different editions and different dates. The edition test fails.
 # T2. This spine does not owl:imports https://hiltonroscoe.com/ns/gufo/xmldsig#.
 # No signature class is redeclared and none is subclassed.
-# Same-edition import does not apply. An owner axiom is false of treating an
-# XKMS message signing as the modeled signing:
-# xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
-# The signature ontology states that Canonical XML 1.0 is not in that range.
-# The cited 12 February 2002 signature requires Canonical XML 1.0.
-# ontology/alignment.ttl states markup:alignsWith and names that axiom.
-# ontology/citations.ttl records both edition strings and names that axiom.
+# Same-edition import does not apply. The editions differ, so the spine does
+# not import the signature ontology and does not subclass its classes.
+# ontology/alignment.ttl states markup:alignsWith.
+# ontology/citations.ttl records both edition strings.
 #
 # XML 1.0. Cited: Extensible Markup Language (XML) 1.0 (Second Edition),
 # W3C Recommendation, October 2000. Modeled edition of
@@ -62,9 +59,7 @@
         XML-Signature Syntax and Processing, 12 February 2002, is not the modeled
         edition XML Signature Syntax and Processing Version 1.1, 11 April 2013.
         This spine does not import https://hiltonroscoe.com/ns/gufo/xmldsig#.
-        This owner axiom is false of an XKMS message signing:
-        xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
-        Canonical XML 1.0 is not in that range.
+        The cited edition and the modeled edition differ.
         Signature classes are not redeclared and are not subclasses.
         XML 1.0 Second Edition, October 2000, and Namespaces in XML, January 1999,
         are citations of different editions. Structures classes are not redeclared.

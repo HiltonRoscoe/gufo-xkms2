@@ -18,10 +18,8 @@
     rdfs:comment """
         XKMS cites XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002.
         gufo-xmldsig11 models XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013.
-        This owner axiom is false of an XKMS message signing:
-        xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization.
-        The signature ontology states that Canonical XML 1.0 is not in that range.
-        Not a subclass. Not an import.
+        The editions differ, so the signature ontology is not imported and no signature class is a subclass.
+        Not an import.
         XML 1.0 Second Edition, October 2000, is not the Fifth Edition of 26 November 2008.
         Namespaces in XML, January 1999, is not the Third Edition of 8 December 2009.
     """@en .
@@ -32,7 +30,7 @@ xkms:MessageSigning markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmldsig#
     owl:annotatedSource xkms:MessageSigning ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xmldsig#Signing> ;
-    rdfs:comment "This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. The signature ontology states that Canonical XML 1.0 is not in that range. XKMS cites XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002, whose required canonicalization is Canonical XML 1.0. Not a subclass. Not an import." .
+    rdfs:comment "XKMS cites XML-Signature Syntax and Processing, W3C Recommendation, 12 February 2002. The modeled edition is XML Signature Syntax and Processing Version 1.1, W3C Recommendation 11 April 2013. The editions differ. Not a subclass. Not an import." .
 
 xkms:MessageSignatureElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureElement> .
 
@@ -40,7 +38,7 @@ xkms:MessageSignatureElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo
     owl:annotatedSource xkms:MessageSignatureElement ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xmldsig#SignatureElement> ;
-    rdfs:comment "This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. The signature ontology states that Canonical XML 1.0 is not in that range. The element is the signature of 12 February 2002 placed on an XKMS message. Not a subclass. Not an import. SignedInfo, Reference, and KeyInfo are not redeclared." .
+    rdfs:comment "The element is the signature of 12 February 2002 placed on an XKMS message. The modeled signature element is the 11 April 2013 class. The editions differ. Not a subclass. Not an import. SignedInfo, Reference, and KeyInfo are not redeclared." .
 
 xkms:BoundKeyInformation markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xmldsig#KeyInfoElement> .
 
@@ -48,7 +46,7 @@ xkms:BoundKeyInformation markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml
     owl:annotatedSource xkms:BoundKeyInformation ;
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xmldsig#KeyInfoElement> ;
-    rdfs:comment "This owner axiom is false: xmldsig:appliesCanonicalization rdfs:range c14n:Canonicalization. The signature ontology states that Canonical XML 1.0 is not in that range. Key information carried by a binding is not a subclass of the modeled key-information element. Not an import." .
+    rdfs:comment "Key information carried by a binding is the key-information element of the cited 12 February 2002 signature. The modeled class is the 11 April 2013 element. The editions differ. Not a subclass. Not an import." .
 
 xkms:XkmsElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element> .
 

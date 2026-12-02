@@ -1,0 +1,1402 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xkms: <https://hiltonroscoe.com/ns/gufo/xkms#> .
+
+# Which behavioral sentences of XKMS 2.0 these Event-B developments formalize.
+# Not part of the reasoned ontology. ontology/ does not import this document
+# or the vocabulary. Rows name protocol IRIs and do not owl:imports the protocol module.
+
+<https://hiltonroscoe.com/ns/gufo/xkms#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XKMS 2.0 Event-B coverage"@en ;
+    rdfs:comment "Sentences of the XKMS 2.0 protocol considered for Rodin. The developments are the directories under eventb/."@en .
+
+xkms:EventB-Cp-CompoundResult-finish a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CompoundResult.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "outer∈Outer" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase:∈{success,closed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=open and outer∈Outer and service∈Service; after phase:∈{success,closed}. The service closes the outer result as success or as another major code."@en .
+xkms:EventB-Cp-CompoundResult-emit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CompoundResult.bum" ;
+    ebcov:rodinElement "emit" ;
+    ebcov:guard "phase=success" ;
+    ebcov:guard "outer∈Outer" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ success" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=success and outer∈Outer and service∈Service; after phase ≔ success. An inner result is included."@en .
+xkms:EventB-Cp-CompoundResult-assume_failed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "CompoundResult.bum" ;
+    ebcov:rodinElement "assume_failed" ;
+    ebcov:guard "phase=success" ;
+    ebcov:guard "outer∈Outer" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "innerFailed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=success and outer∈Outer and service∈Service; after innerFailed ≔ TRUE. A missing inner request is taken as failed."@en .
+xkms:EventB-Cp-CompoundResult_inner-finish_ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompoundResult_inner.bum" ;
+    ebcov:rodinElement "finish_ok" ;
+    ebcov:refines "finish" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "outer∈Outer" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ success" ;
+    ebcov:action "outerSuccess ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=open and outer∈Outer and service∈Service; after phase ≔ success and outerSuccess ≔ TRUE. The outer major code is success, so inner results may follow."@en .
+xkms:EventB-Cp-CompoundResult_inner-finish_closed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompoundResult_inner.bum" ;
+    ebcov:rodinElement "finish_closed" ;
+    ebcov:refines "finish" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "outer∈Outer" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ closed" ;
+    ebcov:action "outerSuccess ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=open and outer∈Outer and service∈Service; after phase ≔ closed and outerSuccess ≔ FALSE. Any other outer major code excludes inner results."@en .
+xkms:EventB-Cp-CompoundResult_inner-emit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompoundResult_inner.bum" ;
+    ebcov:rodinElement "emit" ;
+    ebcov:refines "emit" ;
+    ebcov:guard "phase=success" ;
+    ebcov:guard "outer∈Outer" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ success" ;
+    ebcov:action "outerSuccess ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=success and outer∈Outer and service∈Service; after phase ≔ success and outerSuccess ≔ TRUE. Include an inner result. Disabled unless the outer code is success."@en .
+xkms:EventB-Cp-CompoundResult_inner-assume_failed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompoundResult_inner.bum" ;
+    ebcov:rodinElement "assume_failed" ;
+    ebcov:refines "assume_failed" ;
+    ebcov:guard "phase=success" ;
+    ebcov:guard "innerMissing=TRUE" ;
+    ebcov:guard "outer∈Outer" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "innerFailed ≔ TRUE" ;
+    ebcov:action "noted ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=success and innerMissing=TRUE and outer∈Outer and service∈Service; after innerFailed ≔ TRUE and noted ≔ TRUE. Note the missing inner only while the outer code is success."@en .
+xkms:EventB-Cp-CompoundResult_inner-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompoundResult_inner.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase=success⇔outerSuccess=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Cp-CompoundResult_inner-glue_note a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CompoundResult_inner.bum" ;
+    ebcov:rodinElement "glue_note" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: innerFailed=TRUE⇔noted=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Cp-XkmsCompound-Outer a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_129" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:CompoundResultElement ;
+    ebcov:rodinComponent "XkmsCompound.buc" ;
+    ebcov:rodinElement "Outer" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#CompoundResultElement; class: Transition; claim: participants named by Outer. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Cp-XkmsCompound-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsCompound.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Cp-XkmsCompound-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsCompound.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Ip-InnerPending-defer_inner a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "InnerPending.bum" ;
+    ebcov:rodinElement "defer_inner" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ split" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=open and request∈Request and service∈Service; after phase ≔ split. The service defers one inner request."@en .
+xkms:EventB-Ip-InnerPending_flag-defer_inner a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InnerPending_flag.bum" ;
+    ebcov:rodinElement "defer_inner" ;
+    ebcov:refines "defer_inner" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "innerPendingAllowed=TRUE" ;
+    ebcov:action "phase ≔ split" ;
+    ebcov:action "splitFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=open and request∈Request and service∈Service and innerPendingAllowed=TRUE; after phase ≔ split and splitFlag ≔ TRUE. Defer the inner request and keep the outer result successful."@en .
+xkms:EventB-Ip-InnerPending_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InnerPending_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase=split⇔splitFlag=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Ip-XkmsInnerPending-Request a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_96" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:RequestElement ;
+    ebcov:rodinComponent "XkmsInnerPending.buc" ;
+    ebcov:rodinElement "Request" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#RequestElement; class: Transition; claim: participants named by Request. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ip-XkmsInnerPending-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsInnerPending.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ip-XkmsInnerPending-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsInnerPending.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Ku-KeyUsage-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_174" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "KeyUsage.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:guard "phase=stated" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ ignored" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: enabling phase=stated and binding∈Binding and service∈Service; after phase ≔ ignored. The service does not apply the key usage."@en .
+xkms:EventB-Ku-KeyUsage_flag-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_174" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "KeyUsage_flag.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:refines "ignore" ;
+    ebcov:guard "phase=stated" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "unsupported=TRUE" ;
+    ebcov:action "phase ≔ ignored" ;
+    ebcov:action "ignoredFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: enabling phase=stated and binding∈Binding and service∈Service and unsupported=TRUE; after phase ≔ ignored and ignoredFlag ≔ TRUE. Ignore a usage the algorithm does not support."@en .
+xkms:EventB-Ku-KeyUsage_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_174" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "KeyUsage_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=ignored⇔ignoredFlag=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Ku-XkmsKeyUsage-Binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_168" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:KeyBinding ;
+    ebcov:rodinComponent "XkmsKeyUsage.buc" ;
+    ebcov:rodinElement "Binding" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#KeyBinding; class: Transition; claim: participants named by Binding. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ku-XkmsKeyUsage-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsKeyUsage.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ku-XkmsKeyUsage-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_174" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsKeyUsage.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Lc-LocateService-locate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Figure1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocateService.bum" ;
+    ebcov:rodinElement "locate" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: none; class: Transition; claim: enabling phase=open and request∈Request and service∈Service; after phase ≔ done. The locate service answers the request."@en .
+xkms:EventB-Lc-LocateService_binding-locate_unbound a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Figure1" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_343" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocateService_binding.bum" ;
+    ebcov:rodinElement "locate_unbound" ;
+    ebcov:refines "locate" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "bound=FALSE" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "completed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: none; class: Transition; claim: enabling phase=open and bound=FALSE and request∈Request and service∈Service; after phase ≔ done and completed ≔ TRUE. Answer a locate request that has no security binding."@en .
+xkms:EventB-Lc-LocateService_binding-locate_bound a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Figure1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocateService_binding.bum" ;
+    ebcov:rodinElement "locate_bound" ;
+    ebcov:refines "locate" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "bound=TRUE" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "completed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: none; class: Transition; claim: enabling phase=open and bound=TRUE and request∈Request and service∈Service; after phase ≔ done and completed ≔ TRUE. Answer a locate request that carries a security binding."@en .
+xkms:EventB-Lc-LocateService_binding-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Figure1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocateService_binding.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: none; class: Transition; claim: phase=done⇔completed=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Lc-XkmsLocate-Request a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_96" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:RequestElement ;
+    ebcov:rodinComponent "XkmsLocate.buc" ;
+    ebcov:rodinElement "Request" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: https://hiltonroscoe.com/ns/gufo/xkms#RequestElement; class: Transition; claim: participants named by Request. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Lc-XkmsLocate-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsLocate.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Lc-XkmsLocate-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Figure1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsLocate.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Ms-MessageSigning-sign a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_122" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "MessageSigning.bum" ;
+    ebcov:rodinElement "sign" ;
+    ebcov:guard "phase=unsigned" ;
+    ebcov:guard "message∈Message" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ echoed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Transition; claim: enabling phase=unsigned and message∈Message and service∈Service; after phase ≔ echoed. A signature value is echoed on the response."@en .
+xkms:EventB-Ms-MessageSigning-reject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_122" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "MessageSigning.bum" ;
+    ebcov:rodinElement "reject" ;
+    ebcov:guard "phase=echoed" ;
+    ebcov:guard "message∈Message" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Transition; claim: enabling phase=echoed and message∈Message and service∈Service; after phase ≔ rejected. The requestor rejects the response."@en .
+xkms:EventB-Ms-MessageSigning_flag-sign a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_122" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MessageSigning_flag.bum" ;
+    ebcov:rodinElement "sign" ;
+    ebcov:refines "sign" ;
+    ebcov:guard "phase=unsigned" ;
+    ebcov:guard "message∈Message" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "requestSigned=TRUE" ;
+    ebcov:guard "verified=TRUE" ;
+    ebcov:guard "echoAsked=TRUE" ;
+    ebcov:action "phase ≔ echoed" ;
+    ebcov:action "echoedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Transition; claim: enabling phase=unsigned and message∈Message and service∈Service and requestSigned=TRUE and verified=TRUE and echoAsked=TRUE; after phase ≔ echoed and echoedFlag ≔ TRUE. Include the request signature value. Disabled unless the request was signed, verified, and the mechanism was requested."@en .
+xkms:EventB-Ms-MessageSigning_flag-reject_unauthenticated a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_122" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MessageSigning_flag.bum" ;
+    ebcov:rodinElement "reject_unauthenticated" ;
+    ebcov:refines "reject" ;
+    ebcov:guard "phase=echoed" ;
+    ebcov:guard "message∈Message" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "authenticated=FALSE" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:action "echoedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Transition; claim: enabling phase=echoed and message∈Message and service∈Service and authenticated=FALSE; after phase ≔ rejected and echoedFlag ≔ FALSE. The requestor rejects the response because the request was not authenticated."@en .
+xkms:EventB-Ms-MessageSigning_flag-reject_mismatch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_122" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MessageSigning_flag.bum" ;
+    ebcov:rodinElement "reject_mismatch" ;
+    ebcov:refines "reject" ;
+    ebcov:guard "phase=echoed" ;
+    ebcov:guard "message∈Message" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "matches=FALSE" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:action "echoedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Transition; claim: enabling phase=echoed and message∈Message and service∈Service and matches=FALSE; after phase ≔ rejected and echoedFlag ≔ FALSE. The requestor rejects the response because the signature values differ."@en .
+xkms:EventB-Ms-MessageSigning_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_122" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MessageSigning_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Transition; claim: phase=echoed⇔echoedFlag=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Ms-XkmsMessageSigning-Message a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-type-messageabstracttype" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:MessageElement ;
+    ebcov:rodinComponent "XkmsMessageSigning.buc" ;
+    ebcov:rodinElement "Message" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: https://hiltonroscoe.com/ns/gufo/xkms#MessageElement; class: Transition; claim: participants named by Message. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ms-XkmsMessageSigning-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsMessageSigning.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ms-XkmsMessageSigning-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_122" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsMessageSigning.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Nb-NotBoundAuth-employ a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_295" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "NotBoundAuth.bum" ;
+    ebcov:rodinElement "employ" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ employed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Transition; claim: enabling phase=idle and request∈Request and service∈Service; after phase ≔ employed. The authentication data is employed on the request."@en .
+xkms:EventB-Nb-NotBoundAuth_flag-employ a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_295" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_365" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NotBoundAuth_flag.bum" ;
+    ebcov:rodinElement "employ" ;
+    ebcov:refines "employ" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "protected=TRUE" ;
+    ebcov:action "phase ≔ employed" ;
+    ebcov:action "employedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Transition; claim: enabling phase=idle and request∈Request and service∈Service and protected=TRUE; after phase ≔ employed and employedFlag ≔ TRUE. Employ the authentication data only under transport protection."@en .
+xkms:EventB-Nb-NotBoundAuth_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_295" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NotBoundAuth_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Transition; claim: phase=employed⇔employedFlag=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Nb-XkmsNotBoundAuth-Request a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_96" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:RequestElement ;
+    ebcov:rodinComponent "XkmsNotBoundAuth.buc" ;
+    ebcov:rodinElement "Request" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: https://hiltonroscoe.com/ns/gufo/xkms#RequestElement; class: Transition; claim: participants named by Request. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Nb-XkmsNotBoundAuth-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsNotBoundAuth.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Nb-XkmsNotBoundAuth-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_295" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsNotBoundAuth.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Op-OpaqueData-copy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_93" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "OpaqueData.bum" ;
+    ebcov:rodinElement "copy" ;
+    ebcov:guard "phase=held" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ carried" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=held and request∈Request and service∈Service; after phase ≔ carried. The service returns the opaque client data on the response."@en .
+xkms:EventB-Op-OpaqueData_flag-copy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_93" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OpaqueData_flag.bum" ;
+    ebcov:rodinElement "copy" ;
+    ebcov:refines "copy" ;
+    ebcov:guard "phase=held" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "present=TRUE" ;
+    ebcov:action "phase ≔ carried" ;
+    ebcov:action "carriedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=held and request∈Request and service∈Service and present=TRUE; after phase ≔ carried and carriedFlag ≔ TRUE. Return the opaque client data that the request carried."@en .
+xkms:EventB-Op-OpaqueData_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_93" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OpaqueData_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase=carried⇔carriedFlag=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Op-XkmsOpaqueData-Request a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_96" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:RequestElement ;
+    ebcov:rodinComponent "XkmsOpaqueData.buc" ;
+    ebcov:rodinElement "Request" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#RequestElement; class: Transition; claim: participants named by Request. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Op-XkmsOpaqueData-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsOpaqueData.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Op-XkmsOpaqueData-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_93" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsOpaqueData.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Rc-RecoverKey-recover a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I252433a097631dca9a2775493f39c7d7" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "RecoverKey.bum" ;
+    ebcov:rodinElement "recover" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ recovered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service; after phase ≔ recovered. The registration service returns a private key."@en .
+xkms:EventB-Rc-RecoverKey_flag-recover a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I252433a097631dca9a2775493f39c7d7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RecoverKey_flag.bum" ;
+    ebcov:rodinElement "recover" ;
+    ebcov:refines "recover" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "escrowed=TRUE" ;
+    ebcov:action "phase ≔ recovered" ;
+    ebcov:action "returned ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service and escrowed=TRUE; after phase ≔ recovered and returned ≔ TRUE. Return a private key that was previously escrowed."@en .
+xkms:EventB-Rc-RecoverKey_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I252433a097631dca9a2775493f39c7d7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RecoverKey_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: none; class: Transition; claim: phase=recovered⇔returned=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Rc-XkmsRecover-Binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_168" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:KeyBinding ;
+    ebcov:rodinComponent "XkmsRecover.buc" ;
+    ebcov:rodinElement "Binding" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: https://hiltonroscoe.com/ns/gufo/xkms#KeyBinding; class: Transition; claim: participants named by Binding. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Rc-XkmsRecover-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsRecover.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Rc-XkmsRecover-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I252433a097631dca9a2775493f39c7d7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsRecover.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Rg-RegisterBinding-register a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_231" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "RegisterBinding.bum" ;
+    ebcov:rodinElement "register" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase:∈{bound,refused}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service; after phase:∈{bound,refused}. The registration service accepts the request or refuses it."@en .
+xkms:EventB-Rg-RegisterBinding_flag-register_bind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_231" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_269" ;
+    ebcov:clauseNumber "7-2-1-register-request-element-registerrequest" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RegisterBinding_flag.bum" ;
+    ebcov:rodinElement "register_bind" ;
+    ebcov:refines "register" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "popOk=TRUE" ;
+    ebcov:action "phase ≔ bound" ;
+    ebcov:action "boundFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service and popOk=TRUE; after phase ≔ bound and boundFlag ≔ TRUE. The service accepts the request and registers a key binding."@en .
+xkms:EventB-Rg-RegisterBinding_flag-register_refuse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_231" ;
+    ebcov:clauseNumber "7-2-1-register-request-element-registerrequest" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RegisterBinding_flag.bum" ;
+    ebcov:rodinElement "register_refuse" ;
+    ebcov:refines "register" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ refused" ;
+    ebcov:action "boundFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service; after phase ≔ refused and boundFlag ≔ FALSE. The service refuses the request. Acceptance stays disabled when proof of possession is not satisfied."@en .
+xkms:EventB-Rg-RegisterBinding_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_231" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RegisterBinding_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Transition; claim: phase=bound⇔boundFlag=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Rg-XkmsRegister-Binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_168" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:KeyBinding ;
+    ebcov:rodinComponent "XkmsRegister.buc" ;
+    ebcov:rodinElement "Binding" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: https://hiltonroscoe.com/ns/gufo/xkms#KeyBinding; class: Transition; claim: participants named by Binding. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Rg-XkmsRegister-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsRegister.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Rg-XkmsRegister-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_231" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsRegister.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Ri-ReissueBinding-reissue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Ia500663f4e4e578447407a38b9049c8b" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ReissueBinding.bum" ;
+    ebcov:rodinElement "reissue" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase:∈{reissued,refused}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Reissue; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service; after phase:∈{reissued,refused}. The registration service reissues a binding or refuses the request."@en .
+xkms:EventB-Ri-ReissueBinding_flag-reissue_ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Ia500663f4e4e578447407a38b9049c8b" ;
+    ebcov:clauseNumber "7-3-1-reissue-request-element-reissuerequest" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReissueBinding_flag.bum" ;
+    ebcov:rodinElement "reissue_ok" ;
+    ebcov:refines "reissue" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "held=TRUE" ;
+    ebcov:guard "popOk=TRUE" ;
+    ebcov:action "phase ≔ reissued" ;
+    ebcov:action "fresh ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Reissue; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service and held=TRUE and popOk=TRUE; after phase ≔ reissued and fresh ≔ TRUE. The service issues a fresh binding for a key it already holds."@en .
+xkms:EventB-Ri-ReissueBinding_flag-reissue_pop a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Ia500663f4e4e578447407a38b9049c8b" ;
+    ebcov:clauseNumber "7-3-1-reissue-request-element-reissuerequest" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReissueBinding_flag.bum" ;
+    ebcov:rodinElement "reissue_pop" ;
+    ebcov:refines "reissue" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "held=TRUE" ;
+    ebcov:guard "popOk=FALSE" ;
+    ebcov:action "phase ≔ refused" ;
+    ebcov:action "fresh ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Reissue; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service and held=TRUE and popOk=FALSE; after phase ≔ refused and fresh ≔ FALSE. The service holds the key but proof of possession is not satisfied, so the request is refused."@en .
+xkms:EventB-Ri-ReissueBinding_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Ia500663f4e4e578447407a38b9049c8b" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ReissueBinding_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Reissue; carrier: none; class: Transition; claim: phase=reissued⇔fresh=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Ri-XkmsReissue-Binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_168" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:KeyBinding ;
+    ebcov:rodinComponent "XkmsReissue.buc" ;
+    ebcov:rodinElement "Binding" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Reissue; carrier: https://hiltonroscoe.com/ns/gufo/xkms#KeyBinding; class: Transition; claim: participants named by Binding. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ri-XkmsReissue-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsReissue.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Reissue; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ri-XkmsReissue-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Ia500663f4e4e578447407a38b9049c8b" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsReissue.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Reissue; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Rr-RepeatedRequest-carry a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I3b0111d2232507a56444c1bc85409a94" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_66" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "RepeatedRequest.bum" ;
+    ebcov:rodinElement "carry" ;
+    ebcov:guard "phase=first" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ repeated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: enabling phase=first and request∈Request and service∈Service; after phase ≔ repeated. A later request repeats the first request."@en .
+xkms:EventB-Rr-RepeatedRequest_flag-carry a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I3b0111d2232507a56444c1bc85409a94" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_66" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RepeatedRequest_flag.bum" ;
+    ebcov:rodinElement "carry" ;
+    ebcov:refines "carry" ;
+    ebcov:guard "phase=first" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ repeated" ;
+    ebcov:action "carried ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: enabling phase=first and request∈Request and service∈Service; after phase ≔ repeated and carried ≔ TRUE. Copy the phase-1 identifier and nonce onto the later request."@en .
+xkms:EventB-Rr-RepeatedRequest_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I3b0111d2232507a56444c1bc85409a94" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RepeatedRequest_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: phase=repeated⇔carried=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Rr-XkmsRepeatedRequest-Request a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_96" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:RequestElement ;
+    ebcov:rodinComponent "XkmsRepeatedRequest.buc" ;
+    ebcov:rodinElement "Request" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#RequestElement; class: Transition; claim: participants named by Request. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Rr-XkmsRepeatedRequest-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsRepeatedRequest.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Rr-XkmsRepeatedRequest-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I3b0111d2232507a56444c1bc85409a94" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsRepeatedRequest.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Rv-RevokeBinding-revoke a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I9a894fff4149d2351c24241886e3900e" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "RevokeBinding.bum" ;
+    ebcov:rodinElement "revoke" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ revoked" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Revoke; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service; after phase ≔ revoked. The registration service ends a key binding."@en .
+xkms:EventB-Rv-RevokeBinding_flag-revoke a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I9a894fff4149d2351c24241886e3900e" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RevokeBinding_flag.bum" ;
+    ebcov:rodinElement "revoke" ;
+    ebcov:refines "revoke" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "held=TRUE" ;
+    ebcov:action "phase ≔ revoked" ;
+    ebcov:action "ended ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Revoke; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service and held=TRUE; after phase ≔ revoked and ended ≔ TRUE. End a binding the service already holds."@en .
+xkms:EventB-Rv-RevokeBinding_flag-revoke_pop a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_269" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RevokeBinding_flag.bum" ;
+    ebcov:rodinElement "revoke_pop" ;
+    ebcov:refines "revoke" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "popOk=TRUE" ;
+    ebcov:action "phase ≔ revoked" ;
+    ebcov:action "ended ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Revoke; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service and popOk=TRUE; after phase ≔ revoked and ended ≔ TRUE. End bindings of a key whose private-key possession was proved."@en .
+xkms:EventB-Rv-RevokeBinding_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I9a894fff4149d2351c24241886e3900e" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RevokeBinding_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Revoke; carrier: none; class: Transition; claim: phase=revoked⇔ended=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Rv-XkmsRevoke-Binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_168" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:KeyBinding ;
+    ebcov:rodinComponent "XkmsRevoke.buc" ;
+    ebcov:rodinElement "Binding" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Revoke; carrier: https://hiltonroscoe.com/ns/gufo/xkms#KeyBinding; class: Transition; claim: participants named by Binding. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Rv-XkmsRevoke-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsRevoke.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Revoke; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Rv-XkmsRevoke-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I9a894fff4149d2351c24241886e3900e" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsRevoke.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Revoke; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Sx-ServiceExchange-respond a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_36" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ServiceExchange.bum" ;
+    ebcov:rodinElement "respond" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase:∈{done,pending}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=idle and request∈Request and service∈Service; after phase:∈{done,pending}. The service answers the initial request. Clause 2 of the protocol exchanges. The outcome is a final major code or Pending."@en .
+xkms:EventB-Sx-ServiceExchange-collect a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_56a" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ServiceExchange.bum" ;
+    ebcov:rodinElement "collect" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase:∈{done,pending}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=pending and request∈Request and service∈Service; after phase:∈{done,pending}. The requestor asks for the result of a pending request. The result is final, or the request is still pending."@en .
+xkms:EventB-Sx-ServiceExchange-status a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_56" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ServiceExchange.bum" ;
+    ebcov:rodinElement "status" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ pending" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=pending and request∈Request and service∈Service; after phase ≔ pending. A status poll identifies the pending request and leaves it pending."@en .
+xkms:EventB-Sx-ServiceExchange_pending-respond_final a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_53" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_343" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ServiceExchange_pending.bum" ;
+    ebcov:rodinElement "respond_final" ;
+    ebcov:refines "respond" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "deferred ≔ FALSE" ;
+    ebcov:action "requestLinked ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=idle and request∈Request and service∈Service; after phase ≔ done and deferred ≔ FALSE and requestLinked ≔ TRUE. Synchronous completion. The Pending mechanism is ignored and the major code is final."@en .
+xkms:EventB-Sx-ServiceExchange_pending-respond_pending a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_49" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_55" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_343" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ServiceExchange_pending.bum" ;
+    ebcov:rodinElement "respond_pending" ;
+    ebcov:refines "respond" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "pendingAllowed=TRUE" ;
+    ebcov:guard "poll=FALSE" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ pending" ;
+    ebcov:action "deferred ≔ TRUE" ;
+    ebcov:action "requestLinked ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=idle and pendingAllowed=TRUE and poll=FALSE and request∈Request and service∈Service; after phase ≔ pending and deferred ≔ TRUE and requestLinked ≔ TRUE. Pending is returned only when that mechanism was requested and this request is not a poll."@en .
+xkms:EventB-Sx-ServiceExchange_pending-defer_after_represent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I3b0111d2232507a56444c1bc85409a94" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ServiceExchange_pending.bum" ;
+    ebcov:rodinElement "defer_after_represent" ;
+    ebcov:refines "respond" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "twoPhaseDone=TRUE" ;
+    ebcov:guard "pendingAllowed=TRUE" ;
+    ebcov:guard "poll=FALSE" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ pending" ;
+    ebcov:action "deferred ≔ TRUE" ;
+    ebcov:action "requestLinked ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=idle and twoPhaseDone=TRUE and pendingAllowed=TRUE and poll=FALSE and request∈Request and service∈Service; after phase ≔ pending and deferred ≔ TRUE and requestLinked ≔ TRUE. After the two-phase representation, the service may still defer the result."@en .
+xkms:EventB-Sx-ServiceExchange_pending-collect_done a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_56a" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ServiceExchange_pending.bum" ;
+    ebcov:rodinElement "collect_done" ;
+    ebcov:refines "collect" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ready=TRUE" ;
+    ebcov:guard "nonFinal=FALSE" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "deferred ≔ FALSE" ;
+    ebcov:action "requestLinked ≔ TRUE" ;
+    ebcov:action "clientFailure ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=pending and ready=TRUE and nonFinal=FALSE and request∈Request and service∈Service; after phase ≔ done and deferred ≔ FALSE and requestLinked ≔ TRUE and clientFailure ≔ FALSE. The pending request returns the final result after the work is ready."@en .
+xkms:EventB-Sx-ServiceExchange_pending-collect_fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_56a" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ServiceExchange_pending.bum" ;
+    ebcov:rodinElement "collect_fail" ;
+    ebcov:refines "collect" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ready=TRUE" ;
+    ebcov:guard "nonFinal=TRUE" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "deferred ≔ FALSE" ;
+    ebcov:action "requestLinked ≔ TRUE" ;
+    ebcov:action "clientFailure ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=pending and ready=TRUE and nonFinal=TRUE and request∈Request and service∈Service; after phase ≔ done and deferred ≔ FALSE and requestLinked ≔ TRUE and clientFailure ≔ TRUE. A non-final major code, once the client expected completion, is failure."@en .
+xkms:EventB-Sx-ServiceExchange_pending-collect_early a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_56a" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ServiceExchange_pending.bum" ;
+    ebcov:rodinElement "collect_early" ;
+    ebcov:refines "collect" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ready=FALSE" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ pending" ;
+    ebcov:action "deferred ≔ TRUE" ;
+    ebcov:action "requestLinked ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=pending and ready=FALSE and request∈Request and service∈Service; after phase ≔ pending and deferred ≔ TRUE and requestLinked ≔ TRUE. Asking before the work is ready leaves the result pending."@en .
+xkms:EventB-Sx-ServiceExchange_pending-status a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_56" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ServiceExchange_pending.bum" ;
+    ebcov:rodinElement "status" ;
+    ebcov:refines "status" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ pending" ;
+    ebcov:action "deferred ≔ TRUE" ;
+    ebcov:action "requestLinked ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=pending and request∈Request and service∈Service; after phase ≔ pending and deferred ≔ TRUE and requestLinked ≔ TRUE. The status response does not finish the pending request."@en .
+xkms:EventB-Sx-ServiceExchange_pending-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_49" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ServiceExchange_pending.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase=pending⇔deferred=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Sx-XkmsServiceExchange-Request a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_96" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:RequestElement ;
+    ebcov:rodinComponent "XkmsServiceExchange.buc" ;
+    ebcov:rodinElement "Request" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#RequestElement; class: Transition; claim: participants named by Request. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Sx-XkmsServiceExchange-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsServiceExchange.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Sx-XkmsServiceExchange-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_36" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsServiceExchange.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Ti-TimeInstantQuery-query a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_210" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TimeInstantQuery.bum" ;
+    ebcov:rodinElement "query" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase:∈{answered,refused}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=open and request∈Request and service∈Service; after phase:∈{answered,refused}. The service answers a query that names a time instant."@en .
+xkms:EventB-Ti-TimeInstantQuery_flag-query_answer a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_210" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TimeInstantQuery_flag.bum" ;
+    ebcov:rodinElement "query_answer" ;
+    ebcov:refines "query" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "supported=TRUE" ;
+    ebcov:guard "inRange=TRUE" ;
+    ebcov:action "phase ≔ answered" ;
+    ebcov:action "refusedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=open and request∈Request and service∈Service and supported=TRUE and inRange=TRUE; after phase ≔ answered and refusedFlag ≔ FALSE. The service supports the instant and it is in range, so the query is answered."@en .
+xkms:EventB-Ti-TimeInstantQuery_flag-query_unsupported a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_210" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TimeInstantQuery_flag.bum" ;
+    ebcov:rodinElement "query_unsupported" ;
+    ebcov:refines "query" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "supported=FALSE" ;
+    ebcov:action "phase ≔ refused" ;
+    ebcov:action "refusedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=open and request∈Request and service∈Service and supported=FALSE; after phase ≔ refused and refusedFlag ≔ TRUE. The service does not support the element, so the query is refused."@en .
+xkms:EventB-Ti-TimeInstantQuery_flag-query_out_of_range a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_210" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TimeInstantQuery_flag.bum" ;
+    ebcov:rodinElement "query_out_of_range" ;
+    ebcov:refines "query" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:guard "supported=TRUE" ;
+    ebcov:guard "inRange=FALSE" ;
+    ebcov:action "phase ≔ refused" ;
+    ebcov:action "refusedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: enabling phase=open and request∈Request and service∈Service and supported=TRUE and inRange=FALSE; after phase ≔ refused and refusedFlag ≔ TRUE. The service supports the element but the instant is outside its range, so the query is refused."@en .
+xkms:EventB-Ti-TimeInstantQuery_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_210" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TimeInstantQuery_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase=refused⇔refusedFlag=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Ti-XkmsTimeInstant-Request a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_96" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:RequestElement ;
+    ebcov:rodinComponent "XkmsTimeInstant.buc" ;
+    ebcov:rodinElement "Request" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#RequestElement; class: Transition; claim: participants named by Request. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ti-XkmsTimeInstant-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsTimeInstant.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Ti-XkmsTimeInstant-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_210" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsTimeInstant.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Tp-TwoPhase-phase1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I4da52fc78e0391a11257d64926cd184c" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TwoPhase.bum" ;
+    ebcov:rodinElement "phase1" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase:∈{done,represent}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: enabling phase=idle and request∈Request and service∈Service; after phase:∈{done,represent}. The first response. The service may finish or require the request to be represented."@en .
+xkms:EventB-Tp-TwoPhase-phase2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_66" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TwoPhase.bum" ;
+    ebcov:rodinElement "phase2" ;
+    ebcov:guard "phase=represent" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: enabling phase=represent and request∈Request and service∈Service; after phase ≔ done. The represented request is processed to a final result."@en .
+xkms:EventB-Tp-TwoPhase_nonce-phase1_final a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I4da52fc78e0391a11257d64926cd184c" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TwoPhase_nonce.bum" ;
+    ebcov:rodinElement "phase1_final" ;
+    ebcov:refines "phase1" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "processed ≔ TRUE" ;
+    ebcov:action "noncePresent ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: enabling phase=idle and request∈Request and service∈Service; after phase ≔ done and processed ≔ TRUE and noncePresent ≔ FALSE. The service does not require representation, so the first response is final and the request is processed."@en .
+xkms:EventB-Tp-TwoPhase_nonce-phase1_represent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I4da52fc78e0391a11257d64926cd184c" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_66" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:clauseNumber "3-3-1-element-result" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TwoPhase_nonce.bum" ;
+    ebcov:rodinElement "phase1_represent" ;
+    ebcov:refines "phase1" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "representAllowed=TRUE" ;
+    ebcov:guard "inner=FALSE" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ represent" ;
+    ebcov:action "processed ≔ FALSE" ;
+    ebcov:action "noncePresent ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: enabling phase=idle and representAllowed=TRUE and inner=FALSE and request∈Request and service∈Service; after phase ≔ represent and processed ≔ FALSE and noncePresent ≔ TRUE. Represent is returned only when the mechanism was requested and the request is not inner. The request is not processed."@en .
+xkms:EventB-Tp-TwoPhase_nonce-phase2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_66" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_118" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TwoPhase_nonce.bum" ;
+    ebcov:rodinElement "phase2" ;
+    ebcov:refines "phase2" ;
+    ebcov:guard "phase=represent" ;
+    ebcov:guard "nonceOk=TRUE" ;
+    ebcov:guard "request∈Request" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "processed ≔ TRUE" ;
+    ebcov:action "noncePresent ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: enabling phase=represent and nonceOk=TRUE and request∈Request and service∈Service; after phase ≔ done and processed ≔ TRUE and noncePresent ≔ FALSE. The second phase processes the request only after the nonce checks."@en .
+xkms:EventB-Tp-TwoPhase_nonce-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_66" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TwoPhase_nonce.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: phase=done⇔processed=TRUE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Tp-XkmsTwoPhase-Request a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_96" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:RequestElement ;
+    ebcov:rodinComponent "XkmsTwoPhase.buc" ;
+    ebcov:rodinElement "Request" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#RequestElement; class: Transition; claim: participants named by Request. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Tp-XkmsTwoPhase-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsTwoPhase.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Tp-XkmsTwoPhase-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I4da52fc78e0391a11257d64926cd184c" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsTwoPhase.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Va-ValidateStatus-judge a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I012f61e1d7b7b9944fe8d954bcb2d946" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ValidateStatus.bum" ;
+    ebcov:rodinElement "judge" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase:∈{valid,invalid,indeterminate}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service; after phase:∈{valid,invalid,indeterminate}. The service returns the status of the key binding."@en .
+xkms:EventB-Va-ValidateStatus_flag-judge_valid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I012f61e1d7b7b9944fe8d954bcb2d946" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValidateStatus_flag.bum" ;
+    ebcov:rodinElement "judge_valid" ;
+    ebcov:refines "judge" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ valid" ;
+    ebcov:action "judged ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service; after phase ≔ valid and judged ≔ TRUE. The service holds the binding valid."@en .
+xkms:EventB-Va-ValidateStatus_flag-judge_invalid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I012f61e1d7b7b9944fe8d954bcb2d946" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValidateStatus_flag.bum" ;
+    ebcov:rodinElement "judge_invalid" ;
+    ebcov:refines "judge" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ invalid" ;
+    ebcov:action "judged ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service; after phase ≔ invalid and judged ≔ TRUE. The service holds the binding invalid."@en .
+xkms:EventB-Va-ValidateStatus_flag-judge_indeterminate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I012f61e1d7b7b9944fe8d954bcb2d946" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValidateStatus_flag.bum" ;
+    ebcov:rodinElement "judge_indeterminate" ;
+    ebcov:refines "judge" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "binding∈Binding" ;
+    ebcov:guard "service∈Service" ;
+    ebcov:action "phase ≔ indeterminate" ;
+    ebcov:action "judged ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: none; class: Transition; claim: enabling phase=open and binding∈Binding and service∈Service; after phase ≔ indeterminate and judged ≔ TRUE. The service cannot decide the binding."@en .
+xkms:EventB-Va-ValidateStatus_flag-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I012f61e1d7b7b9944fe8d954bcb2d946" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValidateStatus_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: none; class: Transition; claim: phase=open⇔judged=FALSE. The gluing invariant links the abstract phase to a flag. The flag is not a second class."@en .
+xkms:EventB-Va-XkmsValidate-Binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_168" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:KeyBinding ;
+    ebcov:rodinComponent "XkmsValidate.buc" ;
+    ebcov:rodinElement "Binding" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: https://hiltonroscoe.com/ns/gufo/xkms#KeyBinding; class: Transition; claim: participants named by Binding. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Va-XkmsValidate-Service a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "context" ;
+    ebcov:subject xkms:XkmsService ;
+    ebcov:rodinComponent "XkmsValidate.buc" ;
+    ebcov:rodinElement "Service" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Transition; claim: participants named by Service. The set holds individuals of the named class. The class stays in the protocol module and is not redeclared."@en .
+xkms:EventB-Va-XkmsValidate-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I012f61e1d7b7b9944fe8d954bcb2d946" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XkmsValidate.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: none; class: Transition; claim: phase partition. The phase constants are machine state. They are not OWL individuals, and no closed enumeration is copied."@en .
+xkms:EventB-Note-idempotent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_36" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. No operation is idempotent: a request may change service state, and the edition does not name the state that changes."@en .
+xkms:EventB-Note-other-transport a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_36" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. Implementations may bind the messages to protocols other than the required transports, and the edition does not choose which binding."@en .
+xkms:EventB-Note-minor-codes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_118" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. Minor result codes such as NoMatch, TooManyResponses, NotFound, MessageNotSupported, and OptionalElementNotSupported name values and have no class in the closure. Codes that disable an event are guards on that event, not this row."@en .
+xkms:EventB-Note-partial-matches a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_118" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: none; class: Undetermined; claim: unresolved. A service may return a subset of the matches or none, and the edition does not choose the subset."@en .
+xkms:EventB-Note-nonce-construction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_68" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Undetermined; claim: unresolved. Nonce construction is outside the specification and may be chosen for the site. No single construction is the after-state."@en .
+xkms:EventB-Note-nonce-failure a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I4da52fc78e0391a11257d64926cd184c" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Undetermined; claim: unresolved. A second-phase nonce should be one the service recently generated, and a replay may be rejected, but a failed check has no specified result. The successful check is the phase2 guard."@en .
+xkms:EventB-Note-locate-resolution a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Figure1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: none; class: Undetermined; claim: unresolved. Locate may answer from local data or relay the request, and the edition does not choose which."@en .
+xkms:EventB-Note-locate-no-assertion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Figure1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: https://hiltonroscoe.com/ns/gufo/xkms#Validate; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xkms#Validate. Locate does not assert validity. The two event classes stay disjoint in the protocol module."@en .
+xkms:EventB-Note-unpredictable-id a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-3-1-element-result" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_367" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. A response must contain enough unpredictable data, such as its identifier, and must not be a signing oracle. The edition states no quantity."@en .
+xkms:EventB-Note-nonce-lexical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-3-1-element-result" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Classification; claim: lexical non-empty nonce. A Represent result's nonce is present and is not the empty string. Emptiness is a lexical ban, not a phase."@en .
+xkms:EventB-Note-respond-with-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_101" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. The service should return the requested data it supports and may return more. The edition does not choose the extra elements."@en .
+xkms:EventB-Note-extensions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_91" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. A message extension may be any element of the abstract extension type. The edition does not choose a subclass."@en .
+xkms:EventB-Note-security-binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I42604b6f40f46b74b5c30077100fe8e9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Undetermined; claim: unresolved. Which security controls a deployment uses is not fixed by one after-state. Signing stays the message-signing event."@en .
+xkms:EventB-Note-entropy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-1-use-of-limited-use-shared-secret-data" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A limited-use shared secret must contain enough entropy to resist a dictionary attack. The edition states no quantity here."@en .
+xkms:EventB-Note-entropy-quantity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_362" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 10.4 names two minimum entropy quantities and does not choose between them."@en .
+xkms:EventB-Note-mac-algorithm a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-1-use-of-limited-use-shared-secret-data" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Another MAC may replace the default when an out-of-band description says the service accepts it. The edition does not choose the algorithm."@en .
+xkms:EventB-Note-soap-http a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_343" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. HTTP and SOAP 1.2 are required encapsulations. The citation records no SOAP ontology, so this row does not name one."@en .
+xkms:EventB-Note-dns a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_162" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Locate; carrier: none; class: Undetermined; claim: unresolved. DNS integration locates a service by an algorithm the edition leaves to that deployment. No single located endpoint is the after-state."@en .
+xkms:EventB-Note-underlying-pki a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I9a894fff4149d2351c24241886e3900e" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Revoke; carrier: none; class: Undetermined; claim: unresolved. Revoking a binding should revoke the underlying PKI object, for example a certificate. The citation records no certificate ontology, so this row does not name one."@en .
+xkms:EventB-Note-key-generation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_231" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Undetermined; claim: unresolved. The key pair may be generated by the client or by the service, and the edition does not choose which."@en .
+xkms:EventB-Note-prototype-fields a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_231" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Undetermined; claim: unresolved. Prototype fields are advisory and may be ignored, overridden, or supplemented. The edition does not choose which fields survive."@en .
+xkms:EventB-Note-lra-relay a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_231" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Register; carrier: none; class: Undetermined; claim: unresolved. An intermediary may forward registration, and that hop is invisible to the client. The edition names no extra after-state."@en .
+xkms:EventB-Note-recovery-compromise a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I252433a097631dca9a2775493f39c7d7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: none; class: Undetermined; claim: unresolved. Policy may treat recovery as a compromise and then require revocation. The edition does not require that outcome."@en .
+xkms:EventB-Note-not-found a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I252433a097631dca9a2775493f39c7d7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: none; class: Undetermined; claim: unresolved. NotFound may be returned when the service has no record of the binding. The code has no class. Recovery itself stays enabled only for a previously escrowed key."@en .
+xkms:EventB-Note-recovery-async a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I252433a097631dca9a2775493f39c7d7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: none; class: Undetermined; claim: unresolved. A recovery client should support asynchronous processing. The edition does not make every recovery end pending."@en .
+xkms:EventB-Note-offer-reissue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "Ia500663f4e4e578447407a38b9049c8b" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Reissue; carrier: none; class: Undetermined; claim: unresolved. A service may permit reissue of a binding it issued. The edition does not name the result when the service does not offer reissue."@en .
+xkms:EventB-Note-offer-revoke a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I9a894fff4149d2351c24241886e3900e" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Revoke; carrier: none; class: Undetermined; claim: unresolved. A service may permit revocation of a binding it issued. The edition does not name the result when the service does not offer revocation."@en .
+xkms:EventB-Note-offer-recover a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I252433a097631dca9a2775493f39c7d7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Recover; carrier: none; class: Undetermined; claim: unresolved. A service may support recovery. The edition does not name the result when recovery is not offered."@en .
+xkms:EventB-Note-signature-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_87" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Undetermined; claim: unresolved. Signature validation must ignore ancestral XML context. Isolation and exclusive canonicalization are both named, and the edition does not choose."@en .
+xkms:EventB-Note-xmldsig-structure a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_87" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmldsig#. References, transforms, and the canonicalization method are classes of the XML Signature ontology, which this closure does not import. The local signature element stays xkms:MessageSignatureElement."@en .
+xkms:EventB-Note-c14n-support a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_87" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_343" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: https://hiltonroscoe.com/ns/gufo/xkms#ExclusiveCanonicalizationSupport; class: Classification; claim: constraint https://hiltonroscoe.com/ns/gufo/xkms#ExclusiveCanonicalizationSupport. An implementation that signs messages supports exclusive canonicalization. The constraint stays in the protocol module. The algorithm is not computed."@en .
+xkms:EventB-Note-empty-id a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_87" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#MessageElement; class: Classification; claim: lexical empty identifier. The empty identifier is forbidden. That is a ban on one lexical value, not a phase."@en .
+xkms:EventB-Note-major-enumeration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_118" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#MajorResultCode; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/xkms#MajorResultCode. The six major codes are the closed OWL enumeration. The machines do not copy them, and Represent and Pending are not final."@en .
+xkms:EventB-Note-mechanisms-open a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_98" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#ResponseMechanismValue; class: Classification; claim: open enumeration https://hiltonroscoe.com/ns/gufo/xkms#ResponseMechanismValue. The response-mechanism class is not a closed enumeration. The three named individuals are not copied into a phase partition."@en .
+xkms:EventB-Note-event-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#Locate; class: Classification; claim: disjoint locate validate register reissue revoke recover. The operation event classes stay pairwise disjoint in the protocol module."@en .
+xkms:EventB-Note-element-not-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-type-messageabstracttype" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#MessageElement; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xkms#MessageElement. A message element is not a service exchange. The disjointness stays in the protocol module."@en .
+xkms:EventB-Note-binding-not-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_168" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#KeyBinding; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xkms#KeyBindingElement. The key binding is a relator. The element that spells it is not the relator."@en .
+xkms:EventB-Note-signing-not-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_14" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#MessageSigning; carrier: https://hiltonroscoe.com/ns/gufo/xkms#MessageSignatureElement; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xkms#MessageSignatureElement. Message signing is an event. The signature element is not that event."@en .
+xkms:EventB-Note-reason-consistency a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_201" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: https://hiltonroscoe.com/ns/gufo/xkms#InvalidBinding; class: Classification; claim: functional status consistent with reason. An invalid reason requires status Invalid, and an indeterminate reason requires Indeterminate or Invalid. That consistency has no before and no after."@en .
+xkms:EventB-Note-ignore-indeterminate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_201" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Reissue; carrier: none; class: Undetermined; claim: unresolved. On reissue, revocation, and recovery the service may ignore an indeterminate status. The edition does not choose whether it does."@en .
+xkms:EventB-Note-pending-notification a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-type-requestabstracttype" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#PendingNotificationElement; class: Classification; claim: co-occurrence https://hiltonroscoe.com/ns/gufo/xkms#mechanismPending. A pending-notification child requires the Pending response mechanism on the same request. The pair is not a phase."@en .
+xkms:EventB-Note-inner-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#CompoundResultElement; class: Shape; claim: order inner requests. Inner requests have no required order. They co-exist as parts of one compound request, so the order is not a phase."@en .
+xkms:EventB-Note-compound-meaning a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#CompoundResultElement; class: Classification; claim: same meaning as separate requests. A compound request means the same as the inner requests made separately. That equality is not a phase."@en .
+xkms:EventB-Note-outer-two-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_76" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#TwoPhaseExchange; carrier: none; class: Undetermined; claim: unresolved. A service may use the two-phase protocol on the outer request of a compound exchange. The edition does not require a service that does not offer it to end in one state."@en .
+xkms:EventB-Note-respondwith-pending a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_110" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#PendingRequestElement; class: Shape; claim: order RespondWith excluded. RespondWith is excluded as a child of a pending request. The exclusion is a grammar of co-existing parts."@en .
+xkms:EventB-Note-respondwith-compound a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_127" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#CompoundRequestElement; class: Shape; claim: order RespondWith excluded. RespondWith is excluded as a direct child of a compound request. The exclusion is a grammar of co-existing parts."@en .
+xkms:EventB-Note-respondwith-status a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-5-1-element-statusrequest" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#StatusRequestElement; class: Shape; claim: order RespondWith excluded. RespondWith is excluded as a child of a status request. The exclusion is a grammar of co-existing parts."@en .
+xkms:EventB-Note-datetime-complete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_190" ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_214" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#NotBefore; class: Classification; claim: lexical complete dateTime. A date-time value fully specifies the date. That is a lexical constraint on the quality, not a phase."@en .
+xkms:EventB-Note-no-leap-second a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_190" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#NotBefore; class: Classification; claim: lexical no leap second. Implementations do not generate a leap second. That is a lexical constraint, not a phase."@en .
+xkms:EventB-Note-private-key-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_302" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#PrivateKeyElement; class: Classification; claim: lexical content type. The private-key type, when present, is the content-encryption URI, and the media type is text/xml. Those are lexical constraints. XML Encryption is not imported."@en .
+xkms:EventB-Note-at-least-one-success a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_343" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#XkmsService; class: Classification; claim: cardinality at least one Success. A conforming service has at least one input that yields Success. That cardinality stays in the protocol reading and is not a phase."@en .
+xkms:EventB-Note-identifier-stability a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_171" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#KeyBinding; class: Undetermined; claim: unresolved. Clients must not rely on a key-binding identifier being unique, stable, or systematically related to an underlying credential identifier. The edition names no replacement identifier."@en .
+xkms:EventB-Note-usekeywith-policy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_178" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xkms#KeyBinding; class: Undetermined; claim: unresolved. A UseKeyWith URI may name an issuance or use policy as well as a protocol. The edition does not choose the URI."@en .
+xkms:EventB-Note-replay a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_355" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. An implementation should make replay of a previous response impossible. A transport mechanism or another technique may be used, and the edition does not choose."@en .
+xkms:EventB-Note-opaque-confidentiality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_363" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. Opaque client data may need confidentiality in deployment. The edition does not name one protected after-state."@en .
+xkms:EventB-Note-validate-pki a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "I012f61e1d7b7b9944fe8d954bcb2d946" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#Validate; carrier: none; class: Undetermined; claim: unresolved. Validate may obtain further data from an underlying PKI service. The edition does not choose that source, and no certificate ontology is cited as a model."@en .
+xkms:EventB-Note-advertised-options a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1noOYHt5Lx7xUuizWZLOMw==" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: none; class: Undetermined; claim: unresolved. How a service advertises optional mechanisms is outside the exchange. The edition does not name an advertisement state."@en .
+xkms:EventB-Note-opaque-children a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "XKMS_2_0_Paragraph_93" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xkms#ServiceExchange; carrier: https://hiltonroscoe.com/ns/gufo/xkms#OpaqueClientDataElement; class: Shape; claim: order children unmodified. The children of opaque client data are parts of that one element. Returning them unmodified is the copy event; their arrangement is not a phase."@en .

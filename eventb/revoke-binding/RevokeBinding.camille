@@ -1,0 +1,26 @@
+machine RevokeBinding /* Abstract machine for xkms:Revoke. Revocation ends the key binding. */
+
+sees XkmsRevoke
+
+variables
+  phase /* Revocation phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event revoke /* The registration service ends a key binding. */
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ revoked
+  end
+end

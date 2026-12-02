@@ -1,0 +1,38 @@
+machine RecoverKey_flag /* Recovery is enabled only when the private key was previously escrowed with the service. */
+
+refines RecoverKey
+
+sees XkmsRecover
+
+variables
+  phase /* Retained from RecoverKey. */
+  returned /* The private key has been returned. */
+  escrowed /* The private key was previously escrowed with this service. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_returned returned∈BOOL
+  @typing_escrowed escrowed∈BOOL
+  @glue phase=recovered⇔returned=TRUE /* The recovered phase is exactly a returned private key. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_returned returned ≔ FALSE
+  @init_escrowed escrowed:∈BOOL
+  end
+
+  event recover /* Return a private key that was previously escrowed. */
+  refines recover
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  @grd_escrowed escrowed=TRUE
+  then
+  @act_phase phase ≔ recovered
+  @act_returned returned ≔ TRUE
+  end
+end

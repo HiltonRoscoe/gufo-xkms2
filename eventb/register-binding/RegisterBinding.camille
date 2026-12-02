@@ -1,0 +1,26 @@
+machine RegisterBinding /* Abstract machine for xkms:Register. An open registration request ends with a registered binding or a refusal. */
+
+sees XkmsRegister
+
+variables
+  phase /* Registration phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event register /* The registration service accepts the request or refuses it. */
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase:∈{bound,refused}
+  end
+end

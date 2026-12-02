@@ -1,0 +1,15 @@
+context XkmsRepeatedRequest /* Shallow carriers for the requests that follow phase 1 of a two-phase exchange. Phase is machine state. */
+
+sets
+  Request /* Individuals of xkms:RequestElement. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* first or repeated. Not an OWL class. */
+
+constants
+  first
+  repeated
+
+axioms
+  @phases partition(Phase,{first},{repeated}) /* The two phases are distinct and exhaust Phase. */
+
+end

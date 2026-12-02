@@ -1,0 +1,26 @@
+machine ValidateStatus /* Abstract machine for xkms:Validate. Judging an open binding ends in one of the three statuses the recommendation defines. */
+
+sees XkmsValidate
+
+variables
+  phase /* Status phase of the binding. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event judge /* The service returns the status of the key binding. */
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase:∈{valid,invalid,indeterminate}
+  end
+end

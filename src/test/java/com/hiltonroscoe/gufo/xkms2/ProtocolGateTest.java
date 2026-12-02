@@ -76,4 +76,16 @@ class ProtocolGateTest {
         var result = gate.run();
         assertTrue(result.passed(), result.report());
     }
+
+    @Test
+    void reasonedModulesDoNotNameTheEventBVocabulary() throws Exception {
+        for (Path root : List.of(ROOT.resolve("ontology"), ROOT.resolve("cq"))) {
+            try (var paths = Files.walk(root)) {
+                for (Path file : paths.filter(path -> path.getFileName().toString().endsWith(".ttl")).toList()) {
+                    String text = Files.readString(file, StandardCharsets.UTF_8);
+                    assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/eventb-coverage#"), file.toString());
+                }
+            }
+        }
+    }
 }

@@ -1,0 +1,36 @@
+machine MessageSigning /* Abstract machine for xkms:MessageSigning and the requestor's check of the echoed signature value. Signing leaves the message echoed. The requestor may then reject it. */
+
+sees XkmsMessageSigning
+
+variables
+  phase /* Signature-echo phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unsigned
+  end
+
+  event sign /* A signature value is echoed on the response. */
+  any message service
+  where
+  @grd_phase phase=unsigned
+  @grd_message message∈Message
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ echoed
+  end
+
+  event reject /* The requestor rejects the response. */
+  any message service
+  where
+  @grd_phase phase=echoed
+  @grd_message message∈Message
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ rejected
+  end
+end

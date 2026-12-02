@@ -1,0 +1,16 @@
+context XkmsTwoPhase /* Shallow carriers for xkms:TwoPhaseExchange. Phase is machine state. The represent code stays an OWL individual and is not copied here. */
+
+sets
+  Request /* Individuals of xkms:RequestElement. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* idle, represent, or done. Not an OWL class. */
+
+constants
+  idle
+  represent
+  done
+
+axioms
+  @phases partition(Phase,{idle},{represent},{done}) /* The three phases are distinct and exhaust Phase. */
+
+end

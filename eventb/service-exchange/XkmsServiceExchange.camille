@@ -1,0 +1,16 @@
+context XkmsServiceExchange /* Shallow carriers for an XKMS service exchange. Request is xkms:RequestElement. Service is xkms:XkmsService. Phase is machine state, not a gUFO class. The six major-result individuals stay the OWL enumeration. */
+
+sets
+  Request /* Individuals of xkms:RequestElement. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* idle, pending, or done. Not an OWL class. */
+
+constants
+  idle
+  pending
+  done
+
+axioms
+  @phases partition(Phase,{idle},{pending},{done}) /* The three phases are distinct and exhaust Phase. */
+
+end

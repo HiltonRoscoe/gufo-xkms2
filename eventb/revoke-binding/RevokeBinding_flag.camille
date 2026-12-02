@@ -1,0 +1,54 @@
+machine RevokeBinding_flag /* Revocation is enabled for a binding the service already holds, and for a request that proves possession of the private key. The ended flag is that binding and is not a second relator. */
+
+refines RevokeBinding
+
+sees XkmsRevoke
+
+variables
+  phase /* Retained from RevokeBinding. */
+  ended /* The key binding has been ended. */
+  held /* The service already holds this key binding. */
+  popOk /* The requestor proved possession of the private key. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_ended ended∈BOOL
+  @typing_held held∈BOOL
+  @typing_pop popOk∈BOOL
+  @glue phase=revoked⇔ended=TRUE /* The revoked phase is exactly an ended binding. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_ended ended ≔ FALSE
+  @init_held held:∈BOOL
+  @init_pop popOk:∈BOOL
+  end
+
+  event revoke /* End a binding the service already holds. */
+  refines revoke
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  @grd_held held=TRUE
+  then
+  @act_phase phase ≔ revoked
+  @act_ended ended ≔ TRUE
+  end
+
+  event revoke_pop /* End bindings of a key whose private-key possession was proved. */
+  refines revoke
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  @grd_pop popOk=TRUE
+  then
+  @act_phase phase ≔ revoked
+  @act_ended ended ≔ TRUE
+  end
+end

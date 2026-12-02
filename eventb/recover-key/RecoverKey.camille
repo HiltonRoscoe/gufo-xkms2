@@ -1,0 +1,26 @@
+machine RecoverKey /* Abstract machine for xkms:Recover. Recovery returns the private key. */
+
+sees XkmsRecover
+
+variables
+  phase /* Recovery phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event recover /* The registration service returns a private key. */
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ recovered
+  end
+end

@@ -1,0 +1,26 @@
+machine InnerPending /* Abstract machine for deferring one inner request while the outer result succeeds. The inner request becomes split from the outer success. */
+
+sees XkmsInnerPending
+
+variables
+  phase /* Inner-request phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event defer_inner /* The service defers one inner request. */
+  any request service
+  where
+  @grd_phase phase=open
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ split
+  end
+end

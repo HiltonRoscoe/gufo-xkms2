@@ -1,0 +1,78 @@
+machine MessageSigning_flag /* The echo is included only when the request was signed, the signature verified, and the mechanism was requested. The requestor rejects when the request was not authenticated, and rejects when the signature bytes differ. */
+
+refines MessageSigning
+
+sees XkmsMessageSigning
+
+variables
+  phase /* Retained from MessageSigning. */
+  echoedFlag /* The response carries the request signature value. */
+  requestSigned /* The request carried a signature element. */
+  verified /* The service verified that signature. */
+  echoAsked /* The request named the request-signature-value mechanism. */
+  authenticated /* The corresponding request was authenticated. */
+  matches /* The echoed value matches the request signature value. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_echo echoedFlag∈BOOL
+  @typing_signed requestSigned∈BOOL
+  @typing_verified verified∈BOOL
+  @typing_asked echoAsked∈BOOL
+  @typing_auth authenticated∈BOOL
+  @typing_match matches∈BOOL
+  @glue phase=echoed⇔echoedFlag=TRUE /* The echoed phase is exactly an echoed signature value. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unsigned
+  @init_echo echoedFlag ≔ FALSE
+  @init_signed requestSigned:∈BOOL
+  @init_verified verified:∈BOOL
+  @init_asked echoAsked:∈BOOL
+  @init_auth authenticated:∈BOOL
+  @init_match matches:∈BOOL
+  end
+
+  event sign /* Include the request signature value. Disabled unless the request was signed, verified, and the mechanism was requested. */
+  refines sign
+  any message service
+  where
+  @grd_phase phase=unsigned
+  @grd_message message∈Message
+  @grd_service service∈Service
+  @grd_signed requestSigned=TRUE
+  @grd_verified verified=TRUE
+  @grd_asked echoAsked=TRUE
+  then
+  @act_phase phase ≔ echoed
+  @act_echo echoedFlag ≔ TRUE
+  end
+
+  event reject_unauthenticated /* The requestor rejects the response because the request was not authenticated. */
+  refines reject
+  any message service
+  where
+  @grd_phase phase=echoed
+  @grd_message message∈Message
+  @grd_service service∈Service
+  @grd_auth authenticated=FALSE
+  then
+  @act_phase phase ≔ rejected
+  @act_echo echoedFlag ≔ FALSE
+  end
+
+  event reject_mismatch /* The requestor rejects the response because the signature values differ. */
+  refines reject
+  any message service
+  where
+  @grd_phase phase=echoed
+  @grd_message message∈Message
+  @grd_service service∈Service
+  @grd_match matches=FALSE
+  then
+  @act_phase phase ≔ rejected
+  @act_echo echoedFlag ≔ FALSE
+  end
+end

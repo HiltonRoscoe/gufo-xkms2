@@ -1,0 +1,147 @@
+machine ServiceExchange_pending /* Pending is enabled only when the request allowed it and the request is not itself a status or pending request. Collection finishes only after the service marks the work ready. A non-final code at that point is the client's failure. */
+
+refines ServiceExchange
+
+sees XkmsServiceExchange
+
+variables
+  phase /* Retained from ServiceExchange. */
+  deferred /* Machine view of a Pending major result. Not a second code class. */
+  pendingAllowed /* The request named the Pending response mechanism. */
+  poll /* The request is a status request or a pending request. */
+  ready /* The service has finished the scheduled work. */
+  nonFinal /* The major code just returned is not in the final set. */
+  twoPhaseDone /* The two-phase representation has already completed. */
+  requestLinked /* The response carries the request identifier. */
+  clientFailure /* The client treats a non-final completion code as failure. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_deferred deferred∈BOOL
+  @typing_allowed pendingAllowed∈BOOL
+  @typing_poll poll∈BOOL
+  @typing_ready ready∈BOOL
+  @typing_nonfinal nonFinal∈BOOL
+  @typing_two twoPhaseDone∈BOOL
+  @typing_linked requestLinked∈BOOL
+  @typing_client clientFailure∈BOOL
+  @glue phase=pending⇔deferred=TRUE /* A pending exchange is exactly a deferred result. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_deferred deferred ≔ FALSE
+  @init_allowed pendingAllowed:∈BOOL
+  @init_poll poll:∈BOOL
+  @init_ready ready:∈BOOL
+  @init_nonfinal nonFinal:∈BOOL
+  @init_two twoPhaseDone:∈BOOL
+  @init_linked requestLinked ≔ FALSE
+  @init_client clientFailure ≔ FALSE
+  end
+
+  event respond_final /* Synchronous completion. The Pending mechanism is ignored and the major code is final. */
+  refines respond
+  any request service
+  where
+  @grd_phase phase=idle
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ done
+  @act_deferred deferred ≔ FALSE
+  @act_linked requestLinked ≔ TRUE
+  end
+
+  event respond_pending /* Pending is returned only when that mechanism was requested and this request is not a poll. */
+  refines respond
+  any request service
+  where
+  @grd_phase phase=idle
+  @grd_allowed pendingAllowed=TRUE
+  @grd_poll poll=FALSE
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ pending
+  @act_deferred deferred ≔ TRUE
+  @act_linked requestLinked ≔ TRUE
+  end
+
+  event defer_after_represent /* After the two-phase representation, the service may still defer the result. */
+  refines respond
+  any request service
+  where
+  @grd_phase phase=idle
+  @grd_two twoPhaseDone=TRUE
+  @grd_allowed pendingAllowed=TRUE
+  @grd_poll poll=FALSE
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ pending
+  @act_deferred deferred ≔ TRUE
+  @act_linked requestLinked ≔ TRUE
+  end
+
+  event collect_done /* The pending request returns the final result after the work is ready. */
+  refines collect
+  any request service
+  where
+  @grd_phase phase=pending
+  @grd_ready ready=TRUE
+  @grd_nonfinal nonFinal=FALSE
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ done
+  @act_deferred deferred ≔ FALSE
+  @act_linked requestLinked ≔ TRUE
+  @act_client clientFailure ≔ FALSE
+  end
+
+  event collect_fail /* A non-final major code, once the client expected completion, is failure. */
+  refines collect
+  any request service
+  where
+  @grd_phase phase=pending
+  @grd_ready ready=TRUE
+  @grd_nonfinal nonFinal=TRUE
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ done
+  @act_deferred deferred ≔ FALSE
+  @act_linked requestLinked ≔ TRUE
+  @act_client clientFailure ≔ TRUE
+  end
+
+  event collect_early /* Asking before the work is ready leaves the result pending. */
+  refines collect
+  any request service
+  where
+  @grd_phase phase=pending
+  @grd_ready ready=FALSE
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ pending
+  @act_deferred deferred ≔ TRUE
+  @act_linked requestLinked ≔ TRUE
+  end
+
+  event status /* The status response does not finish the pending request. */
+  refines status
+  any request service
+  where
+  @grd_phase phase=pending
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ pending
+  @act_deferred deferred ≔ TRUE
+  @act_linked requestLinked ≔ TRUE
+  end
+
+end

@@ -1,0 +1,17 @@
+context XkmsValidate /* Shallow carriers for xkms:Validate. Binding is xkms:KeyBinding. The three situation types stay disjoint OWL classes and are not merged into one carrier. */
+
+sets
+  Binding /* Individuals of xkms:KeyBinding. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* open, valid, invalid, or indeterminate. Not an OWL class. */
+
+constants
+  open
+  valid
+  invalid
+  indeterminate
+
+axioms
+  @phases partition(Phase,{open},{valid},{invalid},{indeterminate}) /* The four phases are distinct and exhaust Phase. */
+
+end

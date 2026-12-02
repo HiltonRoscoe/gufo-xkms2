@@ -1,0 +1,15 @@
+context XkmsOpaqueData /* Shallow carriers for returning xkms:OpaqueClientDataElement on the response. Phase is machine state. */
+
+sets
+  Request /* Individuals of xkms:RequestElement. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* held or carried. Not an OWL class. */
+
+constants
+  held
+  carried
+
+axioms
+  @phases partition(Phase,{held},{carried}) /* The two phases are distinct and exhaust Phase. */
+
+end

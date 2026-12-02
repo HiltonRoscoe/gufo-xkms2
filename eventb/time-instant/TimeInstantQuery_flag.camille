@@ -1,0 +1,69 @@
+machine TimeInstantQuery_flag /* A service that does not support the element refuses the query. A supported instant outside the service range is also refused. An in-range supported instant is answered. */
+
+refines TimeInstantQuery
+
+sees XkmsTimeInstant
+
+variables
+  phase /* Retained from TimeInstantQuery. */
+  refusedFlag /* The query was refused. */
+  supported /* The service supports the time-instant element. */
+  inRange /* The instant is inside the range the service answers. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_refused refusedFlag∈BOOL
+  @typing_supported supported∈BOOL
+  @typing_range inRange∈BOOL
+  @glue phase=refused⇔refusedFlag=TRUE /* Refusal is exactly the refused phase. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_refused refusedFlag ≔ FALSE
+  @init_supported supported:∈BOOL
+  @init_range inRange:∈BOOL
+  end
+
+  event query_answer /* The service supports the instant and it is in range, so the query is answered. */
+  refines query
+  any request service
+  where
+  @grd_phase phase=open
+  @grd_request request∈Request
+  @grd_service service∈Service
+  @grd_supported supported=TRUE
+  @grd_range inRange=TRUE
+  then
+  @act_phase phase ≔ answered
+  @act_refused refusedFlag ≔ FALSE
+  end
+
+  event query_unsupported /* The service does not support the element, so the query is refused. */
+  refines query
+  any request service
+  where
+  @grd_phase phase=open
+  @grd_request request∈Request
+  @grd_service service∈Service
+  @grd_supported supported=FALSE
+  then
+  @act_phase phase ≔ refused
+  @act_refused refusedFlag ≔ TRUE
+  end
+
+  event query_out_of_range /* The service supports the element but the instant is outside its range, so the query is refused. */
+  refines query
+  any request service
+  where
+  @grd_phase phase=open
+  @grd_request request∈Request
+  @grd_service service∈Service
+  @grd_supported supported=TRUE
+  @grd_range inRange=FALSE
+  then
+  @act_phase phase ≔ refused
+  @act_refused refusedFlag ≔ TRUE
+  end
+end

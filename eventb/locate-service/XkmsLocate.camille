@@ -1,0 +1,15 @@
+context XkmsLocate /* Shallow carriers for xkms:Locate. Request is xkms:RequestElement. Service is xkms:XkmsService. Phase is machine state. */
+
+sets
+  Request /* Individuals of xkms:RequestElement. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* open or done. Not an OWL class. */
+
+constants
+  open
+  done
+
+axioms
+  @phases partition(Phase,{open},{done}) /* The two phases are distinct and exhaust Phase. */
+
+end

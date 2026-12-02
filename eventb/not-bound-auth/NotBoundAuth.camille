@@ -1,0 +1,26 @@
+machine NotBoundAuth /* Abstract machine for employing authentication data that is not bound into the request. Employment leaves the exchange employed. */
+
+sees XkmsNotBoundAuth
+
+variables
+  phase /* Employment phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event employ /* The authentication data is employed on the request. */
+  any request service
+  where
+  @grd_phase phase=idle
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ employed
+  end
+end

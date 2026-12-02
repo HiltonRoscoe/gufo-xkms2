@@ -1,0 +1,77 @@
+machine TwoPhase_nonce /* Represent is enabled only when the request allowed it and the request is not an inner request. The represented response carries a nonce. Phase 2 checks that nonce and only then processes the request. */
+
+refines TwoPhase
+
+sees XkmsTwoPhase
+
+variables
+  phase /* Retained from TwoPhase. */
+  processed /* The request has been processed to a final result. */
+  noncePresent /* The Represent response carries a nonce. */
+  representAllowed /* The request named the Represent response mechanism. */
+  inner /* The request is an inner request of a compound request. */
+  nonceOk /* The represented nonce is the one this service issued. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_processed processed∈BOOL
+  @typing_nonce noncePresent∈BOOL
+  @typing_allowed representAllowed∈BOOL
+  @typing_inner inner∈BOOL
+  @typing_ok nonceOk∈BOOL
+  @glue phase=done⇔processed=TRUE /* The request is processed exactly when the exchange is done. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_processed processed ≔ FALSE
+  @init_nonce noncePresent ≔ FALSE
+  @init_allowed representAllowed:∈BOOL
+  @init_inner inner:∈BOOL
+  @init_ok nonceOk:∈BOOL
+  end
+
+  event phase1_final /* The service does not require representation, so the first response is final and the request is processed. */
+  refines phase1
+  any request service
+  where
+  @grd_phase phase=idle
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ done
+  @act_processed processed ≔ TRUE
+  @act_nonce noncePresent ≔ FALSE
+  end
+
+  event phase1_represent /* Represent is returned only when the mechanism was requested and the request is not inner. The request is not processed. */
+  refines phase1
+  any request service
+  where
+  @grd_phase phase=idle
+  @grd_allowed representAllowed=TRUE
+  @grd_inner inner=FALSE
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ represent
+  @act_processed processed ≔ FALSE
+  @act_nonce noncePresent ≔ TRUE
+  end
+
+  event phase2 /* The second phase processes the request only after the nonce checks. */
+  refines phase2
+  any request service
+  where
+  @grd_phase phase=represent
+  @grd_ok nonceOk=TRUE
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ done
+  @act_processed processed ≔ TRUE
+  @act_nonce noncePresent ≔ FALSE
+  end
+
+end

@@ -1,0 +1,38 @@
+machine InnerPending_flag /* The inner result is pending only when that inner request allowed asynchronous processing. The outer success is the split phase and is not a second result class. */
+
+refines InnerPending
+
+sees XkmsInnerPending
+
+variables
+  phase /* Retained from InnerPending. */
+  splitFlag /* The outer result succeeded and this inner result is pending. */
+  innerPendingAllowed /* This inner request named the Pending response mechanism. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_split splitFlag∈BOOL
+  @typing_allowed innerPendingAllowed∈BOOL
+  @glue phase=split⇔splitFlag=TRUE /* The split phase is exactly a pending inner result under outer success. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_split splitFlag ≔ FALSE
+  @init_allowed innerPendingAllowed:∈BOOL
+  end
+
+  event defer_inner /* Defer the inner request and keep the outer result successful. */
+  refines defer_inner
+  any request service
+  where
+  @grd_phase phase=open
+  @grd_request request∈Request
+  @grd_service service∈Service
+  @grd_allowed innerPendingAllowed=TRUE
+  then
+  @act_phase phase ≔ split
+  @act_split splitFlag ≔ TRUE
+  end
+end

@@ -1,0 +1,58 @@
+machine ValidateStatus_flag /* Each concrete judgement establishes one status. judged is false exactly while the binding is still open. */
+
+refines ValidateStatus
+
+sees XkmsValidate
+
+variables
+  phase /* Retained from ValidateStatus. */
+  judged /* The service has returned a status. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_judged judged∈BOOL
+  @glue phase=open⇔judged=FALSE /* A returned status is exactly a judged binding. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_judged judged ≔ FALSE
+  end
+
+  event judge_valid /* The service holds the binding valid. */
+  refines judge
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ valid
+  @act_judged judged ≔ TRUE
+  end
+
+  event judge_invalid /* The service holds the binding invalid. */
+  refines judge
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ invalid
+  @act_judged judged ≔ TRUE
+  end
+
+  event judge_indeterminate /* The service cannot decide the binding. */
+  refines judge
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ indeterminate
+  @act_judged judged ≔ TRUE
+  end
+end

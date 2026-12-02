@@ -1,0 +1,47 @@
+machine ServiceExchange /* Abstract machine for the request and response pairs of xkms:ServiceExchange. A response from idle is done or pending. A later collection from pending is done or still pending. A status poll stays pending. */
+
+sees XkmsServiceExchange
+
+variables
+  phase /* Current exchange phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event respond /* The service answers the initial request. Clause 2 of the protocol exchanges. The outcome is a final major code or Pending. */
+  any request service
+  where
+  @grd_phase phase=idle
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase:∈{done,pending}
+  end
+
+  event collect /* The requestor asks for the result of a pending request. The result is final, or the request is still pending. */
+  any request service
+  where
+  @grd_phase phase=pending
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase:∈{done,pending}
+  end
+
+  event status /* A status poll identifies the pending request and leaves it pending. */
+  any request service
+  where
+  @grd_phase phase=pending
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ pending
+  end
+
+end

@@ -1,0 +1,15 @@
+context XkmsRecover /* Shallow carriers for xkms:Recover. Binding is xkms:KeyBinding. Phase is machine state. */
+
+sets
+  Binding /* Individuals of xkms:KeyBinding. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* open or recovered. Not an OWL class. */
+
+constants
+  open
+  recovered
+
+axioms
+  @phases partition(Phase,{open},{recovered}) /* The two phases are distinct and exhaust Phase. */
+
+end

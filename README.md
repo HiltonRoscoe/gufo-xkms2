@@ -33,7 +33,35 @@ ontology/extracted-manifest.txt      re-extraction of the pinned edition
 ontology/provisions.tsv              requirement rows from that extraction
 cq/                                  competency-question catalogs the gate executes
 docs/clause-map.md                   clause to phase map, written before any class
+eventb/                              Camille developments and protocol-coverage.ttl
 ```
+
+## Event-B
+
+Protocol behavior is Camille text under `eventb/`. `eventb/protocol-coverage.ttl` is the registry of those sentences. The spine does not import `eventb/`, and the gate file list does not load it. The coverage vocabulary is `https://hiltonroscoe.com/ns/gufo/eventb-coverage#`, artifact `com.hiltonroscoe.gufo:gufo-eventb-coverage`. This repository does not carry a copy of that vocabulary or of the translator.
+
+Each development is one context, one abstract machine, and one refinement:
+
+```
+eventb/service-exchange/     request, pending, status, and collection
+eventb/two-phase/            Represent, then the checked nonce
+eventb/repeated-request/     the phase-1 identifier and nonce copied forward
+eventb/compound-result/      outer success against a missing inner result
+eventb/inner-pending/        one inner result pending under outer success
+eventb/locate-service/       Locate with or without a security binding
+eventb/validate-status/      Valid, Invalid, or Indeterminate
+eventb/time-instant/         a query answered or refused
+eventb/register-binding/     registration, and proof of possession
+eventb/reissue-binding/      a fresh binding for a key already held
+eventb/revoke-binding/       revocation of a held key, or by proof of possession
+eventb/recover-key/          recovery of a previously escrowed private key
+eventb/message-signing/      echoing a request signature, and rejecting it
+eventb/opaque-data/          opaque client data returned on the response
+eventb/not-bound-auth/       authentication data used only under transport protection
+eventb/key-usage/            a usage ignored when the algorithm does not support it
+```
+
+Phase constants are machine state. A class is a carrier only when the protocol module's import closure includes it. Sentences with no single after-state, and values whose class that closure does not import, stay `recorded` in the registry.
 
 XML-Signature Syntax and Processing, 12 February 2002, is not the modeled edition of 11 April 2013. The spine does not import `https://hiltonroscoe.com/ns/gufo/xmldsig#`. No signature class is redeclared.
 

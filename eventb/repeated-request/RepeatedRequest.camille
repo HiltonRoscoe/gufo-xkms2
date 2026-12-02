@@ -1,0 +1,26 @@
+machine RepeatedRequest /* Abstract machine for the requests after phase 1. The later request repeats the first one. */
+
+sees XkmsRepeatedRequest
+
+variables
+  phase /* Repetition phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ first
+  end
+
+  event carry /* A later request repeats the first request. */
+  any request service
+  where
+  @grd_phase phase=first
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ repeated
+  end
+end

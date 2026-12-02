@@ -1,0 +1,16 @@
+context XkmsMessageSigning /* Shallow carriers for xkms:MessageSigning. Message is xkms:MessageElement. Phase is machine state. The signature element stays a distinct class and is not a carrier of this machine. */
+
+sets
+  Message /* Individuals of xkms:MessageElement. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* unsigned, echoed, or rejected. Not an OWL class. */
+
+constants
+  unsigned
+  echoed
+  rejected
+
+axioms
+  @phases partition(Phase,{unsigned},{echoed},{rejected}) /* The three phases are distinct and exhaust Phase. */
+
+end

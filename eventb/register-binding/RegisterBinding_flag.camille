@@ -1,0 +1,50 @@
+machine RegisterBinding_flag /* Acceptance is enabled only when the proof-of-possession condition is satisfied. The binding flag is the registered key binding and is not a second relator. */
+
+refines RegisterBinding
+
+sees XkmsRegister
+
+variables
+  phase /* Retained from RegisterBinding. */
+  boundFlag /* A key binding was registered. */
+  popOk /* Proof of possession is present, or the service does not require it. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_bound boundFlag∈BOOL
+  @typing_pop popOk∈BOOL
+  @glue phase=bound⇔boundFlag=TRUE /* The registered phase is exactly a new binding. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_bound boundFlag ≔ FALSE
+  @init_pop popOk:∈BOOL
+  end
+
+  event register_bind /* The service accepts the request and registers a key binding. */
+  refines register
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  @grd_pop popOk=TRUE
+  then
+  @act_phase phase ≔ bound
+  @act_bound boundFlag ≔ TRUE
+  end
+
+  event register_refuse /* The service refuses the request. Acceptance stays disabled when proof of possession is not satisfied. */
+  refines register
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ refused
+  @act_bound boundFlag ≔ FALSE
+  end
+end

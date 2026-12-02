@@ -1,0 +1,26 @@
+machine TimeInstantQuery /* Abstract machine for a service exchange that is asked to judge a query at a time instant. The answer is either returned or refused. */
+
+sees XkmsTimeInstant
+
+variables
+  phase /* Query phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event query /* The service answers a query that names a time instant. */
+  any request service
+  where
+  @grd_phase phase=open
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase:∈{answered,refused}
+  end
+end

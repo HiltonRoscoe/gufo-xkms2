@@ -1,0 +1,26 @@
+machine KeyUsage /* Abstract machine for a key usage the service does not apply. Ignoring the usage leaves it ignored. */
+
+sees XkmsKeyUsage
+
+variables
+  phase /* Key-usage phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ stated
+  end
+
+  event ignore /* The service does not apply the key usage. */
+  any binding service
+  where
+  @grd_phase phase=stated
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ ignored
+  end
+end

@@ -1,0 +1,26 @@
+machine OpaqueData /* Abstract machine for the service exchange that returns opaque client data. The data moves from held on the request to carried on the response. */
+
+sees XkmsOpaqueData
+
+variables
+  phase /* Opaque-data phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ held
+  end
+
+  event copy /* The service returns the opaque client data on the response. */
+  any request service
+  where
+  @grd_phase phase=held
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ carried
+  end
+end

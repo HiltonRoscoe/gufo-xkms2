@@ -1,0 +1,82 @@
+machine CompoundResult_inner /* Inner results are included only after the outer major code is success. A missing inner is noted only in that state. */
+
+refines CompoundResult
+
+sees XkmsCompound
+
+variables
+  phase /* Retained from CompoundResult. */
+  innerFailed /* Retained from CompoundResult. */
+  outerSuccess /* The outer major code is success. */
+  noted /* The machine has noted a missing inner as failed. */
+  innerMissing /* An inner request has no corresponding inner result. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_failed innerFailed∈BOOL
+  @typing_outer outerSuccess∈BOOL
+  @typing_noted noted∈BOOL
+  @typing_missing innerMissing∈BOOL
+  @glue phase=success⇔outerSuccess=TRUE /* Inner inclusion is enabled exactly on outer success. */
+  @glue_note innerFailed=TRUE⇔noted=TRUE /* The flag is the noted missing inner. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_failed innerFailed ≔ FALSE
+  @init_outer outerSuccess ≔ FALSE
+  @init_noted noted ≔ FALSE
+  @init_missing innerMissing:∈BOOL
+  end
+
+  event finish_ok /* The outer major code is success, so inner results may follow. */
+  refines finish
+  any outer service
+  where
+  @grd_phase phase=open
+  @grd_outer outer∈Outer
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ success
+  @act_outer outerSuccess ≔ TRUE
+  end
+
+  event finish_closed /* Any other outer major code excludes inner results. */
+  refines finish
+  any outer service
+  where
+  @grd_phase phase=open
+  @grd_outer outer∈Outer
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ closed
+  @act_outer outerSuccess ≔ FALSE
+  end
+
+  event emit /* Include an inner result. Disabled unless the outer code is success. */
+  refines emit
+  any outer service
+  where
+  @grd_phase phase=success
+  @grd_outer outer∈Outer
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ success
+  @act_outer outerSuccess ≔ TRUE
+  end
+
+  event assume_failed /* Note the missing inner only while the outer code is success. */
+  refines assume_failed
+  any outer service
+  where
+  @grd_phase phase=success
+  @grd_missing innerMissing=TRUE
+  @grd_outer outer∈Outer
+  @grd_service service∈Service
+  then
+  @act_failed innerFailed ≔ TRUE
+  @act_noted noted ≔ TRUE
+  end
+
+end

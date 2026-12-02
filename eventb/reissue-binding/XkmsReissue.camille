@@ -1,0 +1,16 @@
+context XkmsReissue /* Shallow carriers for xkms:Reissue. Binding is xkms:KeyBinding. Phase is machine state. */
+
+sets
+  Binding /* Individuals of xkms:KeyBinding. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* open, reissued, or refused. Not an OWL class. */
+
+constants
+  open
+  reissued
+  refused
+
+axioms
+  @phases partition(Phase,{open},{reissued},{refused}) /* The three phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,16 @@
+context XkmsCompound /* Shallow carriers for a compound exchange. Outer is xkms:CompoundResultElement. Phase is machine state. */
+
+sets
+  Outer /* Individuals of xkms:CompoundResultElement. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* open, success, or closed. Not an OWL class. */
+
+constants
+  open
+  success
+  closed
+
+axioms
+  @phases partition(Phase,{open},{success},{closed}) /* The three phases are distinct and exhaust Phase. */
+
+end

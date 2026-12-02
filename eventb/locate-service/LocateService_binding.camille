@@ -1,0 +1,52 @@
+machine LocateService_binding /* Locate completes with a security binding and without one. No guard requires authentication. */
+
+refines LocateService
+
+sees XkmsLocate
+
+variables
+  phase /* Retained from LocateService. */
+  completed /* The locate request has been answered. */
+  bound /* The request carries a security binding. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_completed completed∈BOOL
+  @typing_bound bound∈BOOL
+  @glue phase=done⇔completed=TRUE /* The done phase is exactly an answered locate. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_completed completed ≔ FALSE
+  @init_bound bound:∈BOOL
+  end
+
+  event locate_unbound /* Answer a locate request that has no security binding. */
+  refines locate
+  any request service
+  where
+  @grd_phase phase=open
+  @grd_bound bound=FALSE
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ done
+  @act_completed completed ≔ TRUE
+  end
+
+  event locate_bound /* Answer a locate request that carries a security binding. */
+  refines locate
+  any request service
+  where
+  @grd_phase phase=open
+  @grd_bound bound=TRUE
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ done
+  @act_completed completed ≔ TRUE
+  end
+
+end

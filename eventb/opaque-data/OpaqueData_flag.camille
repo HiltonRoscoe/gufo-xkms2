@@ -1,0 +1,38 @@
+machine OpaqueData_flag /* The copy is enabled only when the request carried opaque client data. The flag is that return and is not a second element. */
+
+refines OpaqueData
+
+sees XkmsOpaqueData
+
+variables
+  phase /* Retained from OpaqueData. */
+  carriedFlag /* The response carries the opaque client data. */
+  present /* The request contained opaque client data. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_carried carriedFlag∈BOOL
+  @typing_present present∈BOOL
+  @glue phase=carried⇔carriedFlag=TRUE /* The carried phase is exactly data returned on the response. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ held
+  @init_carried carriedFlag ≔ FALSE
+  @init_present present:∈BOOL
+  end
+
+  event copy /* Return the opaque client data that the request carried. */
+  refines copy
+  any request service
+  where
+  @grd_phase phase=held
+  @grd_request request∈Request
+  @grd_service service∈Service
+  @grd_present present=TRUE
+  then
+  @act_phase phase ≔ carried
+  @act_carried carriedFlag ≔ TRUE
+  end
+end

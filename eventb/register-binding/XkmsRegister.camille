@@ -1,0 +1,16 @@
+context XkmsRegister /* Shallow carriers for xkms:Register. Binding is xkms:KeyBinding. Phase is machine state. */
+
+sets
+  Binding /* Individuals of xkms:KeyBinding. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* open, bound, or refused. Not an OWL class. */
+
+constants
+  open
+  bound
+  refused
+
+axioms
+  @phases partition(Phase,{open},{bound},{refused}) /* The three phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,27 @@
+machine LocateService /* Abstract machine for xkms:Locate. An open locate request is answered. */
+
+sees XkmsLocate
+
+variables
+  phase /* Locate phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event locate /* The locate service answers the request. */
+  any request service
+  where
+  @grd_phase phase=open
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ done
+  end
+
+end

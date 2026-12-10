@@ -1,0 +1,8 @@
+{
+  "title": "gufo-xkms2",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "protocol": "protocol.ttl"
+  }
+}

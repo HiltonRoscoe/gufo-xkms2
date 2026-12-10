@@ -1,0 +1,50 @@
+machine CompoundResult /* Abstract machine for the outer result of a compound exchange. The outer result becomes success or closed. Inner results are emitted only from success. A missing inner result is then taken as failed. */
+
+sees XkmsCompound
+
+variables
+  phase /* Outer-result phase. */
+  innerFailed /* A missing inner request has been taken as failed. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_failed innerFailed∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_failed innerFailed ≔ FALSE
+  end
+
+  event finish /* The service closes the outer result as success or as another major code. */
+  any outer service
+  where
+  @grd_phase phase=open
+  @grd_outer outer∈Outer
+  @grd_service service∈Service
+  then
+  @act_phase phase:∈{success,closed}
+  end
+
+  event emit /* An inner result is included. */
+  any outer service
+  where
+  @grd_phase phase=success
+  @grd_outer outer∈Outer
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ success
+  end
+
+  event assume_failed /* A missing inner request is taken as failed. */
+  any outer service
+  where
+  @grd_phase phase=success
+  @grd_outer outer∈Outer
+  @grd_service service∈Service
+  then
+  @act_failed innerFailed ≔ TRUE
+  end
+
+end

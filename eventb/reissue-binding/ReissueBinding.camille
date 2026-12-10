@@ -1,0 +1,26 @@
+machine ReissueBinding /* Abstract machine for xkms:Reissue. An open reissue request ends with a fresh binding or a refusal. */
+
+sees XkmsReissue
+
+variables
+  phase /* Reissue phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event reissue /* The registration service reissues a binding or refuses the request. */
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  then
+  @act_phase phase:∈{reissued,refused}
+  end
+end

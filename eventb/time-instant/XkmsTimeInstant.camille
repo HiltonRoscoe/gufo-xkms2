@@ -1,0 +1,16 @@
+context XkmsTimeInstant /* Shallow carriers for a query that names xkms:TimeInstantElement. Phase is machine state. Minor result codes are not individuals in the closure and are not copied. */
+
+sets
+  Request /* Individuals of xkms:RequestElement. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* open, answered, or refused. Not an OWL class. */
+
+constants
+  open
+  answered
+  refused
+
+axioms
+  @phases partition(Phase,{open},{answered},{refused}) /* The three phases are distinct and exhaust Phase. */
+
+end

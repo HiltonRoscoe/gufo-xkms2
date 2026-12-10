@@ -1,0 +1,15 @@
+context XkmsKeyUsage /* Shallow carriers for xkms:KeyUsageElement on a key binding. Phase is machine state. No cryptographic algorithm class is copied. */
+
+sets
+  Binding /* Individuals of xkms:KeyBinding. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* stated or ignored. Not an OWL class. */
+
+constants
+  stated
+  ignored
+
+axioms
+  @phases partition(Phase,{stated},{ignored}) /* The two phases are distinct and exhaust Phase. */
+
+end

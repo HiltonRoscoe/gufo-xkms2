@@ -1,0 +1,34 @@
+machine RepeatedRequest_flag /* The later request carries the identifier of the phase-1 request and the nonce of the phase-1 response. */
+
+refines RepeatedRequest
+
+sees XkmsRepeatedRequest
+
+variables
+  phase /* Retained from RepeatedRequest. */
+  carried /* The later request carries the phase-1 identifier and nonce. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_carried carried∈BOOL
+  @glue phase=repeated⇔carried=TRUE /* The repeated phase is exactly the copied identifier and nonce. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ first
+  @init_carried carried ≔ FALSE
+  end
+
+  event carry /* Copy the phase-1 identifier and nonce onto the later request. */
+  refines carry
+  any request service
+  where
+  @grd_phase phase=first
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ repeated
+  @act_carried carried ≔ TRUE
+  end
+end

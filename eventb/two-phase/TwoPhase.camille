@@ -1,0 +1,37 @@
+machine TwoPhase /* Abstract machine for xkms:TwoPhaseExchange. The first answer is either a final result or Represent, and the request is processed to completion only from Represent. */
+
+sees XkmsTwoPhase
+
+variables
+  phase /* Current two-phase state. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event phase1 /* The first response. The service may finish or require the request to be represented. */
+  any request service
+  where
+  @grd_phase phase=idle
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase:∈{done,represent}
+  end
+
+  event phase2 /* The represented request is processed to a final result. */
+  any request service
+  where
+  @grd_phase phase=represent
+  @grd_request request∈Request
+  @grd_service service∈Service
+  then
+  @act_phase phase ≔ done
+  end
+
+end

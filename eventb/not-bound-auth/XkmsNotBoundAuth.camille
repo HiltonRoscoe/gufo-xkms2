@@ -1,0 +1,15 @@
+context XkmsNotBoundAuth /* Shallow carriers for employing xkms:NotBoundAuthenticationElement. Phase is machine state. */
+
+sets
+  Request /* Individuals of xkms:RequestElement. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* idle or employed. Not an OWL class. */
+
+constants
+  idle
+  employed
+
+axioms
+  @phases partition(Phase,{idle},{employed}) /* The two phases are distinct and exhaust Phase. */
+
+end

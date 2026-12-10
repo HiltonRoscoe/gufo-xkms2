@@ -1,0 +1,56 @@
+machine ReissueBinding_flag /* A fresh binding is issued only for a key the service already holds, and only when proof of possession is satisfied. Otherwise a held key is refused. */
+
+refines ReissueBinding
+
+sees XkmsReissue
+
+variables
+  phase /* Retained from ReissueBinding. */
+  fresh /* A fresh binding was issued. */
+  held /* The service already holds this key binding. */
+  popOk /* Proof of possession is present, or the service does not require it. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_fresh fresh∈BOOL
+  @typing_held held∈BOOL
+  @typing_pop popOk∈BOOL
+  @glue phase=reissued⇔fresh=TRUE /* The reissued phase is exactly a fresh binding. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_fresh fresh ≔ FALSE
+  @init_held held:∈BOOL
+  @init_pop popOk:∈BOOL
+  end
+
+  event reissue_ok /* The service issues a fresh binding for a key it already holds. */
+  refines reissue
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  @grd_held held=TRUE
+  @grd_pop popOk=TRUE
+  then
+  @act_phase phase ≔ reissued
+  @act_fresh fresh ≔ TRUE
+  end
+
+  event reissue_pop /* The service holds the key but proof of possession is not satisfied, so the request is refused. */
+  refines reissue
+  any binding service
+  where
+  @grd_phase phase=open
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  @grd_held held=TRUE
+  @grd_pop popOk=FALSE
+  then
+  @act_phase phase ≔ refused
+  @act_fresh fresh ≔ FALSE
+  end
+end

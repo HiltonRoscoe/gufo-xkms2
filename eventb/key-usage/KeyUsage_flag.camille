@@ -1,0 +1,38 @@
+machine KeyUsage_flag /* The usage is ignored only when the cryptographic algorithm associated with the key does not support it. */
+
+refines KeyUsage
+
+sees XkmsKeyUsage
+
+variables
+  phase /* Retained from KeyUsage. */
+  ignoredFlag /* The usage was ignored. */
+  unsupported /* The algorithm associated with the key does not support this usage. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_ignored ignoredFlag∈BOOL
+  @typing_unsupported unsupported∈BOOL
+  @glue phase=ignored⇔ignoredFlag=TRUE /* The ignored phase is exactly an inapplicable usage. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ stated
+  @init_ignored ignoredFlag ≔ FALSE
+  @init_unsupported unsupported:∈BOOL
+  end
+
+  event ignore /* Ignore a usage the algorithm does not support. */
+  refines ignore
+  any binding service
+  where
+  @grd_phase phase=stated
+  @grd_binding binding∈Binding
+  @grd_service service∈Service
+  @grd_unsupported unsupported=TRUE
+  then
+  @act_phase phase ≔ ignored
+  @act_ignored ignoredFlag ≔ TRUE
+  end
+end

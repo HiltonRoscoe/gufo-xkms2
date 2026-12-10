@@ -1,0 +1,15 @@
+context XkmsRevoke /* Shallow carriers for xkms:Revoke. Binding is xkms:KeyBinding. Phase is machine state. An underlying certificate is not a carrier. */
+
+sets
+  Binding /* Individuals of xkms:KeyBinding. */
+  Service /* Individuals of xkms:XkmsService. */
+  Phase /* open or revoked. Not an OWL class. */
+
+constants
+  open
+  revoked
+
+axioms
+  @phases partition(Phase,{open},{revoked}) /* The two phases are distinct and exhaust Phase. */
+
+end

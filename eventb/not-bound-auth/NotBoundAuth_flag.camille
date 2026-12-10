@@ -1,0 +1,38 @@
+machine NotBoundAuth_flag /* The data is employed only when the message or transport protects both confidentiality and integrity. */
+
+refines NotBoundAuth
+
+sees XkmsNotBoundAuth
+
+variables
+  phase /* Retained from NotBoundAuth. */
+  employedFlag /* The authentication data was employed. */
+  protected /* The transport protects confidentiality and integrity. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_employed employedFlag∈BOOL
+  @typing_protected protected∈BOOL
+  @glue phase=employed⇔employedFlag=TRUE /* The employed phase is exactly use of the authentication data. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_employed employedFlag ≔ FALSE
+  @init_protected protected:∈BOOL
+  end
+
+  event employ /* Employ the authentication data only under transport protection. */
+  refines employ
+  any request service
+  where
+  @grd_phase phase=idle
+  @grd_request request∈Request
+  @grd_service service∈Service
+  @grd_protected protected=TRUE
+  then
+  @act_phase phase ≔ employed
+  @act_employed employedFlag ≔ TRUE
+  end
+end
